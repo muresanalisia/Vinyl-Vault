@@ -17,26 +17,37 @@ public class ViewHandler {
     public void start(Stage window) {
         this.window = window;
 
-        Parent root = null;
-
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("CollectionView.fxml"));
-            root = loader.load();
-        }
-        catch(IOException e){
-            e.printStackTrace();
-        }
+            if(getClass().getResource("HomeView.fxml")==null){
+                System.out.println("FXML file not found: HomeView.fxml");
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("HomeView.fxml"));
+            Parent root = loader.load();
 
-        if(root != null){
             scene = new Scene(root);
+
             window.setTitle("Vinyl Vault");
             window.setScene(scene);
             window.show();
+        }
+        catch(IOException e){
+            e.printStackTrace();
         }
     }
 
     public void openView(String id){
         try{
+            if(scene == null){
+                System.out.println("Scene has not been created.");
+                return;
+            }
+
+            if (getClass().getResource(id + ".fxml")== null){
+                System.out.println("FXML file not found: "+ id +".fxml");
+                return;
+            }
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource(id + ".fxml"));
             Parent root = loader.load();
             scene.setRoot(root);

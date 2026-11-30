@@ -51,10 +51,14 @@ public class VinylModelManager {
     }
 
     //Records
-    public void addRecord(Record record){
+    public void recordIsRequired(Record record){
         if(record == null){
             throw new IllegalArgumentException("Record is required.");
         }
+    }
+
+    public void addRecord(Record record){
+        recordIsRequired(record);
 
         if(record.isArchived()){
             throw new IllegalStateException("Archived records cannot be added.");
@@ -69,9 +73,7 @@ public class VinylModelManager {
     }
 
     public void removeRecord(Record record){
-        if(record == null){
-            throw new IllegalArgumentException("Record is required.");
-        }
+        recordIsRequired(record);
 
         if(getActiveTradeForRecord(record) != null){
             throw new IllegalStateException("Return the record before removing it.");
@@ -86,9 +88,7 @@ public class VinylModelManager {
     }
 
     public void archiveRecord(Record record){
-        if(record == null){
-            throw new IllegalArgumentException("Record is required.");
-        }
+        recordIsRequired(record);
 
         if(getActiveTradeForRecord(record) != null){
             throw new IllegalStateException("Return the record before archiving it.");
@@ -103,9 +103,7 @@ public class VinylModelManager {
     }
 
     public void unarchiveRecord(Record record){
-        if(record == null){
-            throw new IllegalArgumentException("Record is required.");
-        }
+        recordIsRequired(record);
 
         if(vinylVault.getAllRecords().findSameVinyl(record) == null){
             throw new IllegalStateException("Record is not in the collection.");
@@ -125,9 +123,7 @@ public class VinylModelManager {
 
     //Wishlist
     public void addToWishlist(Record record){
-        if(record == null){
-            throw new IllegalArgumentException("Record is required.");
-        }
+        recordIsRequired(record);
 
         if(record.isArchived()) {
             throw new IllegalStateException("Archived records cannot be added.");
@@ -137,14 +133,16 @@ public class VinylModelManager {
             throw new IllegalStateException("This record is already in the wishlist.");
         }
 
+        if(vinylVault.getAllRecords().findSameVinyl(record) != null){
+            throw new IllegalStateException("This record is already in the collection.");
+        }
+
         vinylVault.getAllWishlist().addRecord(record);
         saveVinylVault(vinylVault);
     }
 
     public void removeFromWishlist(Record record){
-        if(record == null){
-            throw new IllegalArgumentException("Record is required.");
-        }
+        recordIsRequired(record);
 
         if(vinylVault.getAllWishlist().findSameVinyl(record) == null){
             throw new IllegalStateException("Record is not in the wishlist.");
@@ -155,9 +153,7 @@ public class VinylModelManager {
     }
 
     public void moveToCollection(Record record){
-        if(record == null){
-            throw new IllegalArgumentException("Record is required.");
-        }
+        recordIsRequired(record);
 
         if(record.isArchived()){
             throw new IllegalStateException("Archived records cannot be moved to the collection.");
@@ -178,9 +174,7 @@ public class VinylModelManager {
     }
 
     public String getRecordStatus(Record record) {
-        if(record == null){
-            throw new IllegalArgumentException("Record is required.");
-        }
+        recordIsRequired(record);
 
         Trade activeTrade = getActiveTradeForRecord(record);
 
@@ -231,10 +225,9 @@ public class VinylModelManager {
         return vinylVault.getAllTrades().getActiveTradeForRecord(record);
     }
 
-    public boolean isRecordBorrowed(Record record)
-{
-    return vinylVault.getAllTrades().isRecordBorrowed(record);
-}
+    public boolean isRecordBorrowed(Record record) {
+        return vinylVault.getAllTrades().isRecordBorrowed(record);
+    }
 
     public boolean hasActiveTradeWithPerson(Person person)
     {
@@ -242,9 +235,7 @@ public class VinylModelManager {
     }
 
     private void checkTrade(Record record, Person person, DateInterval interval){
-        if(record == null){
-            throw new IllegalArgumentException("Record is required.");
-        }
+        recordIsRequired(record);
 
         if(person == null){
             throw new IllegalArgumentException("Person is required.");
@@ -291,6 +282,10 @@ public class VinylModelManager {
     public void borrowRecord(Record record, Person person, DateInterval interval, String notes){
         checkTrade(record, person, interval);
 
+        if(vinylVault.getAllRecords().findSameVinyl(record) == null){
+            vinylVault.getAllRecords().addRecord(record);
+        }
+
         Trade trade = new Trade("Borrowed", record, person, interval, notes);
         vinylVault.getAllTrades().addTrade(trade);
 
@@ -316,6 +311,13 @@ public class VinylModelManager {
     }
 
     //Groupings
+
+    public void groupingIsRequired(Grouping grouping){
+        if (grouping == null) {
+            throw new IllegalArgumentException("Grouping is required");
+        }
+    }
+
     public void createGrouping(String name){
         if(name == null || name.trim().isEmpty()){
             throw new IllegalArgumentException("Grouping name is required.");
@@ -326,17 +328,96 @@ public class VinylModelManager {
         saveVinylVault(vinylVault);
     }
 
-    public void removeRecordFromGrouping(Record record, Grouping grouping){
-        if(record == null){
-            throw new IllegalArgumentException("Record is required.");
+    public void removeGrouping(Grouping grouping){
+        groupingIsRequired(grouping);
+
+        if(vinylVault.getAllGroupings().getGroupingByName(grouping.getName())==null){
+            throw new IllegalArgumentException("Grouping is not in the system");
         }
 
-        if(grouping == null){
-            throw new IllegalArgumentException("Grouping is required.");
+        vinylVault.getAllGroupings().removeGrouping(grouping);
+        saveVinylVault(vinylVault);
+    }
+
+    public void addRecordToGrouping(Record record, Grouping grouping) {
+        recordIsRequired(record);
+
+        groupingIsRequired(grouping);
+
+        if (grouping.isArchived()) {
+            throw new IllegalStateException("Archived groupings cannot be changed.");
+        }
+
+        if (vinylVault.getAllRecords().findSameVinyl(record) == null) {
+            throw new IllegalStateException("Record is not in the collection");
+        }
+
+        grouping.addRecord(record);
+        saveVinylVault(vinylVault);
+    }
+
+    public void removeRecordFromGrouping(Record record, Grouping grouping){
+        recordIsRequired(record);
+
+        groupingIsRequired(grouping);
+
+        if(vinylVault.getAllGroupings().getGroupingByName(grouping.getName())==null){
+            throw new IllegalArgumentException("Grouping is not in the system");
         }
 
         grouping.removeRecord(record);
         saveVinylVault(vinylVault);
+    }
+
+    public void renameGrouping(Grouping grouping, String newName){
+        groupingIsRequired(grouping);
+
+        if(newName == null || newName.trim().isEmpty()){
+            throw new IllegalArgumentException("Grouping name is required");
+        }
+
+        Grouping existing = vinylVault.getAllGroupings().getGroupingByName(newName);
+
+        if(existing != null && existing != grouping){
+            throw new IllegalStateException("A grouping with this name already exists");
+        }
+
+        grouping.setName(newName);
+        saveVinylVault(vinylVault);
+    }
+
+    public void archiveGrouping(Grouping grouping){
+        groupingIsRequired(grouping);
+
+        if(vinylVault.getAllGroupings().getGroupingByName(grouping.getName())==null){
+            throw new IllegalArgumentException("Grouping is not in the system");
+        }
+
+        if(grouping.isArchived()){
+            throw new IllegalStateException("Grouping is already archived");
+        }
+
+        grouping.archive();
+        saveVinylVault(vinylVault);
+    }
+
+    public void unarchiveGrouping(Grouping grouping){
+        groupingIsRequired(grouping);
+
+        if(vinylVault.getAllGroupings().getGroupingByName(grouping.getName())==null){
+            throw new IllegalArgumentException("Grouping is not in the system");
+        }
+
+        if(!grouping.isArchived()){
+            throw new IllegalStateException("Grouping is not archived");
+        }
+
+        grouping.unarchive();
+        saveVinylVault(vinylVault);
+    }
+
+    public ArrayList<Grouping> searchGroupings(String text, boolean archived){
+        return vinylVault.getAllGroupings().search(text, archived);
     }
 
     //Persons
@@ -374,7 +455,7 @@ public class VinylModelManager {
     {
     for (Record record : vinylVault.getAllRecords().getAllRecords())
     {
-        if (record.getBarcode().equals(barcode))
+        if (barcode != null && record.getBarcode().equals(barcode))
         {
             return record;
         }
@@ -387,7 +468,7 @@ public class VinylModelManager {
     {
     for (Person person : vinylVault.getAllPersons().getAllPersons())
     {
-        if (person.getEmail().equals(email))
+        if (email!= null && person.getEmail().equals(email))
         {
             return person;
         }
