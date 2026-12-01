@@ -4,7 +4,7 @@ partial search, ignore upper/lower case, find active(usually) records by title, 
 
 Alisia: Date, Record, Person, DateInterval, MyFileHandler, RecordList, TestData, other needed files not mentioned
 
-Jade: RunVinylApplication, Trade, TradeList, TradesViewController
+Jade: RunVinylApplication, Trade, TradeList, TradesViewController, TradesView
 
 Ionela: VinylVault, Statistics, RecordViewController, CollectionViewController
 
