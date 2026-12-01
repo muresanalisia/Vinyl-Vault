@@ -52,7 +52,8 @@ public class RecordList
     return archivedRecords;
   }
 
-  // Uses Record.isSameVinyl or null if not found. This is used to avoid duplicates in the collection.
+  // Uses Record.isSameVinyl or null if not found.
+  // This is used to avoid duplicates in the collection.
   public Record findSameVinyl(Record other)
   {
     for (Record record : recordList)
@@ -78,16 +79,30 @@ public class RecordList
     return s;
   }
 
-  //  An empty text matches every record.
-  // field: "Title", "Artist", "Year", "Version", "Genre", "Barcode" - anything else searches all of them.
-  public ArrayList<Record> search(String field, String text, boolean archived)
+  // Partial search that ignores upper/lower case. An empty text matches every record.
+
+  public ArrayList<Record> search(String field, String text, boolean includeArchived)
   {
     ArrayList<Record> results = new ArrayList<>();
     String searchText = text == null ? "" : text.toLowerCase().trim();
 
     for(Record record : recordList)
     {
-      if(record.isArchived() == archived && matches(record, field, searchText))
+      if((includeArchived || !record.isArchived()) && matches(record, field, searchText))
+        results.add(record);
+    }
+    return results;
+  }
+
+  // Same search, but only in the archived records (used by the archive page)
+  public ArrayList<Record> searchArchived(String field, String text)
+  {
+    ArrayList<Record> results = new ArrayList<>();
+    String searchText = text == null ? "" : text.toLowerCase().trim();
+
+    for(Record record : recordList)
+    {
+      if(record.isArchived() && matches(record, field, searchText))
         results.add(record);
     }
     return results;
