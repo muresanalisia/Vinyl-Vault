@@ -1,40 +1,74 @@
-<VBox spacing="10"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="TradesViewController"
-      fx:id="root">
+<?xml version="1.0" encoding="UTF-8"?>
 
-    <Label text="Trades" />
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-    <TabPane>
+<VBox spacing="15"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="TradesViewController">
 
-        <Tab text="All Trades">
-            <ListView fx:id="allTradesList" />
+      <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+      </padding>
+
+    <!-- Page heading -->
+    <VBox spacing="5">
+        <Label text="My Trades"
+               style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+        <Label text="Manage your borrowed, lent and completed record trades."
+               style="-fx-text-fill: gray;"/>
+    </VBox>
+
+      <!-- Trade categories -->
+    <TabPane VBox.vgrow="ALWAYS">
+
+      <Tab text="All Trades" closable="false">
+            <ListView fx:id="allTradesList"/>
         </Tab>
 
-        <Tab text="Lent Records">
-            <ListView fx:id="lentTradesList" />
+        <Tab text="Lent Records" closable="false">
+            <ListView fx:id="lentTradesList"/>
         </Tab>
 
-        <Tab text="Borrowed Records">
-            <ListView fx:id="borrowedTradesList" />
+        <Tab text="Borrowed Records" closable="false">
+            <ListView fx:id="borrowedTradesList"/>
         </Tab>
 
-        <Tab text="Overdue">
-            <ListView fx:id="overdueTradesList" />
+        <Tab text="Overdue" closable="false">
+            <ListView fx:id="overdueTradesList"/>
         </Tab>
 
-        <Tab text="History">
-            <ListView fx:id="historyList" />
+        <Tab text="History" closable="false">
+            <ListView fx:id="historyList"/>
         </Tab>
 
     </TabPane>
 
-    <Label text="Register a return" />
+<!-- Register return section -->
+    <VBox spacing="10"
+          style="-fx-background-color: #eeeeee;
+                 -fx-background-radius: 8;
+                 -fx-padding: 15;">
 
-    <DatePicker fx:id="returnDatePicker"
-                promptText="Return date" />
+    <Label text="Register a Return"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
 
-    <Button text="Return selected record"
-            onAction="#returnRecord" />
+        <Label text="Select a return date for the selected borrowed record."
+               style="-fx-text-fill: gray;"/>
 
+        <HBox spacing="10" alignment="CENTER_LEFT">
+
+            <DatePicker fx:id="returnDatePicker"
+                        promptText="Return date"
+                        HBox.hgrow="ALWAYS"/>
+
+            <Button text="Return Selected Record"
+                    onAction="#returnRecord"
+                    style="-fx-font-weight: bold;"/>
+</HBox>
+</VBox>
 </VBox>
