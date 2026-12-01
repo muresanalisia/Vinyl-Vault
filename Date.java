@@ -36,9 +36,11 @@ public class Date
     }
   }
 
-  public Date OneYearAgoToday()
+  public Date minusYears(int years)
   {
-    int newYear = year-1;
+    int newYear = year - years;
+    if (newYear < 1 || newYear > 9999)
+      throw new IllegalArgumentException("Invalid year: " + newYear);
     int newDay = Math.min(day, daysInMonth(month, newYear));
     return new Date(newDay, month, newYear);
   }
