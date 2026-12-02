@@ -97,12 +97,14 @@ public class VinylModelManager {
         if(vinylVault.getAllRecords().findSameVinyl(record) == null){
             throw new IllegalStateException("Record is not in the collection.");
         }
-
-        record.archive();
+        else
+        {
+            vinylVault.getAllRecords().findSameVinyl(record).archive();
+        }
         saveVinylVault(vinylVault);
     }
 
-    public void unarchiveRecord(Record record){
+    public void unarchiveRecord(Record record){  //make it the same af for archive()
         recordIsRequired(record);
 
         if(vinylVault.getAllRecords().findSameVinyl(record) == null){
