@@ -8,6 +8,6 @@ Jade: RunVinylApplication, Trade, TradeList, TradesViewController, TradesView
 
 Ionela: VinylVault, Statistics, RecordViewController, CollectionViewController
 
-Anna: StartGUI, ViewHandler, ModelManager - start with this, Wishlist
+Anna: StartGUI, ViewHandler, ModelManager, Wishlist
 
 Sofia: PersonList, Grouping, GroupingList, WishlistViewController, ArchiveViewController
