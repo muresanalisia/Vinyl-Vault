@@ -1,0 +1,252 @@
+
+/* GENERAL */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #f5f1e9;
+    color: #24211f;
+    line-height: 1.6;
+    padding: 15px;
+}
+
+h1, h2, h3 {
+    font-family: 'Abril Fatface', serif;
+    color: #171412;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* HEADER AND NAVIGATION */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 55px;
+
+    background-color: #faf8f2;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    font-family: 'Abril Fatface', serif;
+    font-size: 30px;
+    font-weight: bold;
+    color: #29231f;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    font-size: 16px;
+    color: #514a43;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #982b2b;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 35px;
+}
+
+.kicker {
+    color: #982b2b;
+    font-weight: bold;
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.text {
+    font-size: 18px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+
+/* HOME PAGE */
+
+.hero {
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 30px;
+}
+
+.hero h1 {
+    max-width: 700px;
+}
+
+.hero .text {
+    max-width: 600px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.hero-buttons a {
+    background-color: #982b2b;
+    color: white;
+    padding: 12px 22px;
+    border: 1px solid #982b2b;
+}
+
+.hero-buttons a:hover {
+    background-color: #711d1d;
+}
+
+
+/* ABOUT AND CONTACT CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.about-card,
+.contact-card {
+    background-color: white;
+    padding: 30px;
+}
+
+.about-card h2,
+.contact-card h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: #888;
+    font-size: 16px;
+}
+
+.contact-card {
+    border-bottom: 4px solid #982b2b;
+}
+
+.contact-name {
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.contact-email {
+    color: #982b2b;
+}
+
+
+/* ABOUT PAGE QUOTE */
+
+#about-quote {
+    grid-column: 1 / -1;
+    background-color: #982b2b;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+#about-quote p {
+    color: white;
+    font-family: 'Abril Fatface', serif;
+    font-size: 23px;
+}
+
+
+/* VINYL DETAILS PAGE */
+
+#vinyl {
+    background-color: white;
+    padding: 35px;
+}
+
+#vinyl-info {
+    margin-top: 25px;
+}
+
+#vinyl-info p {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 30px 35px;
+    margin-top: 30px;
+    background-color: #f5f1e9;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.copyright {
+    font-size: 16px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    #about-bottom {
+        grid-column: auto;
+    }
+
+    main {
+        padding: 30px 15px;
+    }
+
+}
