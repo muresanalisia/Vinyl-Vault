@@ -8,7 +8,7 @@ public class RecordViewController implements ViewController
 {
   private Region root;
   private ViewHandler viewHandler;
-  private VinylModelManager modelManager;
+  private ModelManager modelManager;
   private Record record;
 
   @FXML private Label coverPlaceholder;
@@ -25,7 +25,7 @@ public class RecordViewController implements ViewController
   @FXML private Label dueDateLabel;
   @FXML private Button archiveButton;
 
-  public void init(ViewHandler viewHandler, VinylModelManager modelManager, Region root)
+  public void init(ViewHandler viewHandler, ModelManager modelManager, Region root)
   {
     this.viewHandler = viewHandler;
     this.modelManager = modelManager;
@@ -66,7 +66,8 @@ public class RecordViewController implements ViewController
       statusLabel.setText(trade.isLent() ? "Lent out" : "Borrowed");
       personLabel.setText((trade.isLent() ? "Lent to: " : "Borrowed from: ")
           + trade.getPerson().getName());
-      contactLabel.setText("Contact: " + trade.getPerson().getContact());
+      contactLabel.setText("Phone: " + trade.getPerson().getPhone()
+          + "   Email: " + trade.getPerson().getEmail());
       dueDateLabel.setText("Due date: " + trade.getDateInterval().getDueDate());
       loanBox.setVisible(true);
       loanBox.setManaged(true);
