@@ -33,7 +33,7 @@ public class PersonList {
   }
 
   public Person find(Person person) {
-    int index = persons.indexOf(person);
+    int index = person.indexOf(person);
     if (index == -1 ){
       return null;
     }
