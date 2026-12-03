@@ -184,7 +184,7 @@ public class TradeList
             break;
 
         case "Artist":
-            for (String artist : trade.getRecord().getArtist())
+            for (String artist : trade.getRecord().getArtists())
             {
               if (artist.toLowerCase().contains(searchText))
               {
@@ -237,7 +237,7 @@ public class TradeList
         default:
             toSearch = trade.getType() + " "
                 + trade.getRecord().getTitle() + " "
-                + trade.getRecord().getArtist() + " "
+                + trade.getRecord().getArtistsText() + " "
                 + trade.getRecord().getBarcode() + " "
                 + trade.getRecord().getVersion() + " "
                 + trade.getNotes() + " "
