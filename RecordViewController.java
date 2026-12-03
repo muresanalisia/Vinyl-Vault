@@ -67,7 +67,7 @@ public class RecordViewController implements ViewController
       personLabel.setText((trade.isLent() ? "Lent to: " : "Borrowed from: ")
           + trade.getPerson().getName());
       contactLabel.setText("Contact: " + trade.getPerson().getContact());
-      dueDateLabel.setText("Due date: " + trade.getDateInterval().getEndDate());
+      dueDateLabel.setText("Due date: " + trade.getDateInterval().getDueDate());
       loanBox.setVisible(true);
       loanBox.setManaged(true);
     }
