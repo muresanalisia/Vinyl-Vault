@@ -15,7 +15,7 @@ public class CollectionViewController implements ViewController
 
   private Region root;
   private ViewHandler viewHandler;
-  private VinylModelManager modelManager;
+  private ModelManager modelManager;
 
   @FXML private TextField searchField;
   @FXML private ComboBox<String> fieldBox;
@@ -28,7 +28,7 @@ public class CollectionViewController implements ViewController
   @FXML private Label artistTile;
   @FXML private Label lentOutTile;
 
-  public void init(ViewHandler viewHandler, VinylModelManager modelManager, Region root)
+  public void init(ViewHandler viewHandler, ModelManager modelManager, Region root)
   {
     this.viewHandler = viewHandler;
     this.modelManager = modelManager;
