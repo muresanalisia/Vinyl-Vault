@@ -1,15 +1,17 @@
+import javafx.application.Application;
 import javafx.stage.Stage;
 
-public class StartGUI {
-    private VinylModelManager modelManager;
-    private ViewHandler viewHandler;
+public class StartGUI extends Application
+{
+  public void start(Stage window)
+  {
+    ModelManager modelManager = new ModelManager("Vinyl-Vault/vinylvault.json");
+    ViewHandler viewHandler = new ViewHandler(window, modelManager);
+    viewHandler.start();
+  }
 
-    public StartGUI(VinylModelManager modelManager){
-        this.modelManager = modelManager;
-        viewHandler = new ViewHandler(modelManager);
-    }
-
-    public void start(Stage window){
-        viewHandler.start(window);
-    }
+  public static void main(String[] args)
+  {
+    launch(args);
+  }
 }

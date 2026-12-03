@@ -1,0 +1,42 @@
+{
+  "allPersons": {
+    "persons": [
+      {
+        "name": "A",
+        "email": "B@B.B",
+        "phone": "12345678"
+      }
+    ]
+  },
+  "allTrades": {
+    "tradeList": []
+  },
+  "allRecords": {
+    "recordList": [
+      {
+        "title": "A",
+        "version": "1",
+        "barcode": "12121212",
+        "artists": [
+          "Bob"
+        ],
+        "genres": [
+          "BobBob"
+        ],
+        "year": 2026,
+        "archived": false
+      }
+    ]
+  },
+  "allWishlist": {
+    "records": []
+  },
+  "allGroupings": {
+    "groupings": [
+      {
+        "archived": false,
+        "records": []
+      }
+    ]
+  }
+}

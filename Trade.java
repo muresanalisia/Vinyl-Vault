@@ -8,6 +8,7 @@ public class Trade
   private Date returnDate;
   private String recordBarcode;
   private String personEmail;
+  private boolean addedByBorrow = false;
 
   public Trade(String type, Record record, Person person,
       DateInterval dateInterval, String notes)
@@ -119,13 +120,24 @@ public class Trade
           "Return date is required.");
     }
 
-    if (!returnDate.after(dateInterval.getStartDate()))
+    if (returnDate.isBefore(dateInterval.getStartDate()))
     {
       throw new IllegalArgumentException(
-          "Return date must be after the start date.");
+          "Return date cannot be before the start date.");
     }
     
     this.returnDate = returnDate;
+  }
+
+  // Set when borrowing added the record to the collection
+  void markAddedByBorrow()
+  {
+    this.addedByBorrow = true;
+  }
+
+  public boolean wasAddedByBorrow()
+  {
+    return addedByBorrow;
   }
 
   public boolean isReturned()

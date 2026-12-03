@@ -50,9 +50,18 @@ public class ModelManager
       Record record = loaded.getAllRecords().findSameVinyl(trade.getRecord());
       Person person = loaded.getAllPersons().getPersonByEmail(trade.getPersonEmail());
 
-      if (record == null || person == null)
+      if (person == null)
       {
-        throw new IllegalStateException("A trade in " + fileName + " points to a missing record or person.");
+        throw new IllegalStateException("A trade in " + fileName + " points to a missing person.");
+      }
+      if (record == null)
+      {
+        // A returned borrowed record may have left the collection; keep the trade's own copy
+        if (!trade.isReturned())
+        {
+          throw new IllegalStateException("A trade in " + fileName + " points to a missing record.");
+        }
+        continue;
       }
       trade.relink(record, person);
     }
@@ -347,12 +356,14 @@ public class ModelManager
     checkNewTrade(record, person, interval);
 
     // a borrowed record is kept in the collection while you have it
+    Trade trade = new Trade("Borrowed", record, person, interval, notes);
     if (vault.getAllRecords().findSameVinyl(record) == null)
     {
       vault.getAllRecords().addRecord(record);
+      trade.markAddedByBorrow();
     }
 
-    vault.getAllTrades().addTrade(new Trade("Borrowed", record, person, interval, notes));
+    vault.getAllTrades().addTrade(trade);
     save();
   }
 
@@ -368,6 +379,16 @@ public class ModelManager
     }
 
     trade.returnRecord(returnDate);
+
+    // a borrowed record that was only in the collection because of the loan leaves it
+    if (trade.isBorrowed() && trade.wasAddedByBorrow())
+    {
+      Record stored = vault.getAllRecords().findSameVinyl(trade.getRecord());
+      if (stored != null)
+      {
+        vault.getAllRecords().removeRecord(stored);
+      }
+    }
     save();
   }
 
