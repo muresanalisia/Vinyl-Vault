@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Collection</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -24,29 +24,18 @@
     <main>
        <!--Collection controls--> 
        <section class ="collection-controls">
-        <div class = "collection-tabs">
-            <buttom>
-                My collection
-            </buttom>
+            <label class="archive-checkbox">
+                Include archive
 
-            <buttom>
-                My trades
-            </buttom>
+                <input type = "checkbox">
+            </label>
 
-            <buttom>
-                My wishlist
-            </buttom>
-
-            <buttom>
-                My archive
-            </buttom>
-        </div>
-
-        <label class="archive-checkbox">
-            Include archive
-
-            <input type = "checkbox">
-        </label>
+            <div class = "collection-tabs">
+                <a href ="collection.html">My collection</a>
+                <a href = "trades.html">My trades</a>
+                <a href = "wishlist.html">My wishlist</a>
+                <a href = "archive.html">My archive</a>
+         </div>
        </section>
 
         <!--My collection-->
@@ -57,7 +46,28 @@
             </div>
         </section>
 
+        <!--My groupings-->
+        <section class = "collection-section">
+            <div class = "section-title">
+                <h1>My groupings</h1>
+                <a href = "groupings.html"> > See all</a>
+            </div>
+        </section>
+
+        <!--My statistics-->
+        <section class = "collection-section">
+            <div class = "section-title">
+                <h1>My groupings</h1>
+                <a href = "statistics.html"> > See all</a>
+            </div>
+        </section>
     </main>
+
+    <footer>
+        <p class="copyright">
+            © 2026 Vinyl Vault
+        </p>
+    </footer>
 
 </body>
 </html>
