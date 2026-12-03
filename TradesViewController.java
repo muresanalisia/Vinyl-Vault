@@ -28,10 +28,9 @@ public class TradesViewController {
     private DatePicker returnDatePicker;
 
     private ViewHandler viewHandler;
-    private VinylModelManager modelManager;
+    private ModelManager modelManager;
 
-    public void init(ViewHandler viewHandler,
-                     VinylModelManager modelManager) {
+    public void init(ViewHandler viewHandler, ModelManager modelManager) {
 
         this.viewHandler = viewHandler;
         this.modelManager = modelManager;
@@ -40,32 +39,20 @@ public class TradesViewController {
     }
 
     private void updateLists() {
-        allTradesList.getItems().setAll(
-                modelManager.getAllTrades()
-        );
+        allTradesList.getItems().setAll( modelManager.getAllTrades());
 
-        lentTradesList.getItems().setAll(
-                modelManager.getActiveLentTrades()
-        );
+        lentTradesList.getItems().setAll( modelManager.getActiveLentTrades());
 
-        borrowedTradesList.getItems().setAll(
-                modelManager.getActiveBorrowedTrades()
-        );
+        borrowedTradesList.getItems().setAll( modelManager.getActiveBorrowedTrades());
 
-        overdueTradesList.getItems().setAll(
-                modelManager.getOverdueTrades()
-        );
+        overdueTradesList.getItems().setAll( modelManager.getOverdueTrades());
 
-        historyList.getItems().setAll(
-                modelManager.getTradeHistory()
-        );
+        historyList.getItems().setAll( modelManager.getTradeHistory());
     }
 
     @FXML
     private void returnRecord() {
-        Trade selectedTrade = allTradesList
-                .getSelectionModel()
-                .getSelectedItem();
+        Trade selectedTrade = allTradesList.getSelectionModel().getSelectedItem();
 
         if (selectedTrade == null) {
             showMessage("Please select a trade first.");
@@ -84,11 +71,7 @@ public class TradesViewController {
             return;
         }
 
-        Date returnDate = new Date(
-                selectedDate.getDayOfMonth(),
-                selectedDate.getMonthValue(),
-                selectedDate.getYear()
-        );
+        Date returnDate = new Date(selectedDate.getDayOfMonth(), selectedDate.getMonthValue(), selectedDate.getYear());
 
         modelManager.returnRecord(selectedTrade, returnDate);
 
