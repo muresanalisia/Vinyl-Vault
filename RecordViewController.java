@@ -1,4 +1,6 @@
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Region;
@@ -81,7 +83,17 @@ public class RecordViewController implements ViewController
 
   @FXML private void onArchive()
   {
-    modelManager.archiveRecord(record);
+    try
+    {
+      modelManager.archiveRecord(record);
+    }
+    catch (IllegalStateException e)
+    {
+      Alert error = new Alert(Alert.AlertType.ERROR, e.getMessage(), ButtonType.OK);
+      error.setHeaderText(null);
+      error.showAndWait();
+      return;
+    }
     reset();
   }
 
