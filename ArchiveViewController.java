@@ -14,7 +14,7 @@ public class ArchiveViewController implements ViewController
 {
   private Region root;
   private ViewHandler viewHandler;
-  private VinylModelManager modelManager;
+  private ModelManager modelManager;
 
   // My archive (archived records)
   @FXML private TableView<Record> recordTable;
@@ -33,7 +33,7 @@ public class ArchiveViewController implements ViewController
 
   @FXML private Label messageLabel;
 
-  public void init(ViewHandler viewHandler, VinylModelManager modelManager, Region root)
+  public void init(ViewHandler viewHandler, ModelManager modelManager, Region root)
   {
     this.viewHandler = viewHandler;
     this.modelManager = modelManager;
