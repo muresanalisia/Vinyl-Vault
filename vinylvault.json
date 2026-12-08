@@ -1,0 +1,162 @@
+{
+  "allPersons": {
+    "persons": [
+      {
+        "name": "Anna Larsen",
+        "email": "anna@example.com",
+        "phone": "+4520112233"
+      },
+      {
+        "name": "Mads Nielsen",
+        "email": "mads@example.com",
+        "phone": "+4521334455"
+      }
+    ]
+  },
+  "allTrades": {
+    "tradeList": [
+      {
+        "type": "Lent",
+        "notes": "Please return by New Year",
+        "record": {
+          "title": "Rumours",
+          "version": "Remaster",
+          "barcode": "081227946729",
+          "artists": [
+            "Fleetwood Mac"
+          ],
+          "genres": [
+            "Rock",
+            "Pop"
+          ],
+          "year": 1977,
+          "archived": false
+        },
+        "person": {
+          "name": "Anna Larsen",
+          "email": "anna@example.com",
+          "phone": "+4520112233"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 4,
+            "month": 12,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 4,
+            "month": 1,
+            "year": 2027
+          }
+        },
+        "recordBarcode": "081227946729",
+        "personEmail": "anna@example.com",
+        "addedByBorrow": false
+      }
+    ]
+  },
+  "allRecords": {
+    "recordList": [
+      {
+        "title": "Abbey Road",
+        "version": "Original",
+        "barcode": "602537136816",
+        "artists": [
+          "The Beatles"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1969,
+        "archived": false
+      },
+      {
+        "title": "Kind of Blue",
+        "version": "Stereo",
+        "barcode": "888072323581",
+        "artists": [
+          "Miles Davis"
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "year": 1959,
+        "archived": false
+      },
+      {
+        "title": "Random Access Memories",
+        "version": "Standard",
+        "barcode": "887254731213",
+        "artists": [
+          "Daft Punk"
+        ],
+        "genres": [
+          "Electronic",
+          "Disco"
+        ],
+        "year": 2013,
+        "archived": false
+      },
+      {
+        "title": "Rumours",
+        "version": "Remaster",
+        "barcode": "081227946729",
+        "artists": [
+          "Fleetwood Mac"
+        ],
+        "genres": [
+          "Rock",
+          "Pop"
+        ],
+        "year": 1977,
+        "archived": false
+      },
+      {
+        "title": "Blue",
+        "version": "Original",
+        "barcode": "075992737825",
+        "artists": [
+          "Joni Mitchell"
+        ],
+        "genres": [
+          "Folk"
+        ],
+        "year": 1971,
+        "archived": true
+      }
+    ]
+  },
+  "allWishlist": {
+    "records": [
+      {
+        "title": "Thriller",
+        "version": "Original",
+        "barcode": "074646527723",
+        "artists": [
+          "Michael Jackson"
+        ],
+        "genres": [
+          "Pop"
+        ],
+        "year": 1982,
+        "archived": false
+      },
+      {
+        "title": "Dummy",
+        "version": "",
+        "barcode": "",
+        "artists": [
+          "Portishead"
+        ],
+        "genres": [
+          "Trip hop"
+        ],
+        "year": 1994,
+        "archived": false
+      }
+    ]
+  },
+  "allGroupings": {
+    "groupings": []
+  }
+}
