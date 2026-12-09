@@ -41,22 +41,14 @@
     </TableView>
 
     <HBox spacing="10">
-      <Button text="Move to collection" onAction="#onMoveToCollection"/>
       <Button text="Remove" onAction="#onRemove"/>
     </HBox>
-    <HBox spacing="10">
-      <Label text="Missing details to move:"/>
-      <TextField fx:id="moveBarcodeField" promptText="Barcode" prefWidth="160"/>
-      <TextField fx:id="moveYearField" promptText="Year" prefWidth="80"/>
-      <TextField fx:id="moveVersionField" promptText="Version" prefWidth="140"/>
-    </HBox>
-
     <!-- Add to wishlist -->
     <Label text="Add to wishlist" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
     <FlowPane hgap="10" vgap="10">
       <TextField fx:id="titleField" promptText="Title *" prefWidth="200"/>
       <TextField fx:id="artistField" promptText="Artist(s) * (comma separated)" prefWidth="220"/>
-      <TextField fx:id="genreField" promptText="Genre(s) (comma separated)" prefWidth="200"/>
+      <TextField fx:id="genreField" promptText="Genre(s) * (comma separated)" prefWidth="200"/>
       <TextField fx:id="barcodeField" promptText="Barcode" prefWidth="160"/>
       <TextField fx:id="yearField" promptText="Year" prefWidth="80"/>
       <TextField fx:id="versionField" promptText="Version" prefWidth="140"/>

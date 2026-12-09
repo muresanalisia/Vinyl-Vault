@@ -16,7 +16,7 @@ public class WishlistViewController implements ViewController
 {
   private Region root;
   private ViewHandler viewHandler;
-  private VinylModelManager modelManager;
+  private ModelManager modelManager;
 
   @FXML private TableView<Record> wishlistTable;
   @FXML private TableColumn<Record, String> titleColumn;
@@ -33,18 +33,13 @@ public class WishlistViewController implements ViewController
   @FXML private TextField yearField;
   @FXML private TextField versionField;
 
-  // Missing details needed to move a record to the collection
-  @FXML private TextField moveBarcodeField;
-  @FXML private TextField moveYearField;
-  @FXML private TextField moveVersionField;
-
   // Search
   @FXML private TextField searchField;
   @FXML private ComboBox<String> fieldBox;
 
   @FXML private Label messageLabel;
 
-  public void init(ViewHandler viewHandler, VinylModelManager modelManager, Region root)
+  public void init(ViewHandler viewHandler, ModelManager modelManager, Region root)
   {
     this.viewHandler = viewHandler;
     this.modelManager = modelManager;
@@ -163,65 +158,6 @@ public class WishlistViewController implements ViewController
     }
   }
 
-  @FXML private void onMoveToCollection()
-  {
-    messageLabel.setText("");
-    Record selected = wishlistTable.getSelectionModel().getSelectedItem();
-    if (selected == null)
-    {
-      messageLabel.setText("Select a record to move.");
-      return;
-    }
-
-    // Use whatever the user typed in the three "move" fields to fill in the gaps
-    try
-    {
-      String barcode = moveBarcodeField.getText().trim();
-      if (!barcode.isEmpty())
-        selected.setBarcode(barcode);
-
-      String yearText = moveYearField.getText().trim();
-      if (!yearText.isEmpty())
-        selected.setYear(Integer.parseInt(yearText));
-
-      String version = moveVersionField.getText().trim();
-      if (!version.isEmpty())
-        selected.setVersion(version);
-    }
-    catch (NumberFormatException e)
-    {
-      messageLabel.setText("Year must be a number.");
-      return;
-    }
-    catch (IllegalArgumentException e)
-    {
-      messageLabel.setText(e.getMessage());
-      return;
-    }
-
-    // A record in the collection needs a barcode, a year and a version
-    if (!selected.hasAllDetails())
-    {
-      messageLabel.setText("Barcode, year and version are needed. Fill in the missing ones next to the Move button.");
-      return;
-    }
-
-    try
-    {
-      modelManager.moveToCollection(selected);
-    }
-    catch (Exception e)
-    {
-      messageLabel.setText(e.getMessage());
-      return;
-    }
-
-    moveBarcodeField.clear();
-    moveYearField.clear();
-    moveVersionField.clear();
-    showRecords(modelManager.getWishlist());
-  }
-
   @FXML private void onBack()
   {
     viewHandler.openView("home");
@@ -248,9 +184,6 @@ public class WishlistViewController implements ViewController
     barcodeField.clear();
     yearField.clear();
     versionField.clear();
-    moveBarcodeField.clear();
-    moveYearField.clear();
-    moveVersionField.clear();
   }
 
   public Region getRoot()

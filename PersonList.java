@@ -33,11 +33,11 @@ public class PersonList {
   }
 
   public Person find(Person person) {
-    int index = person.indexOf(person);
+    int index = persons.indexOf(person);
     if (index == -1 ){
       return null;
     }
-    return person.get(index);
+    return persons.get(index);
   }
 
   public Person getPersonByEmail(String email) {
