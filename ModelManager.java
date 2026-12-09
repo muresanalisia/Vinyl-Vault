@@ -1,3 +1,7 @@
+package model;
+
+import utils.MyFileHandler;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -17,7 +21,7 @@ public class ModelManager
     this.vault = loadVinylVault();
   }
 
-  // no file yet, so begin with an empty vault
+  // Reads the saved file. If there is no file yet, starts with an empty vault instead of failing.
   private VinylVault loadVinylVault()
   {
     if (!Files.exists(Paths.get(fileName)))
@@ -67,6 +71,7 @@ public class ModelManager
     }
   }
 
+  // Writes the whole vault to the JSON file. Called after every change that should be kept.
   private void save()
   {
     try
@@ -142,6 +147,7 @@ public class ModelManager
     save();
   }
 
+  // A record cannot be removed while it is out on loan.
   public void removeRecord(Record record)
   {
     requireRecord(record);
@@ -159,6 +165,7 @@ public class ModelManager
     save();
   }
 
+  // Archived records are hidden from the collection but kept. Not allowed while the record is on loan.
   public void archiveRecord(Record record)
   {
     requireRecord(record);
@@ -166,7 +173,7 @@ public class ModelManager
     Record inCollection = vault.getAllRecords().findSameVinyl(record);
     if (inCollection == null)
     {
-      throw new IllegalStateException("Record is not in the collection.");
+      throw new IllegalStateException("model.Record is not in the collection.");
     }
     if (getActiveTradeFor(record) != null)
     {
@@ -183,7 +190,7 @@ public class ModelManager
 
     if (vault.getAllRecords().findSameVinyl(record) == null)
     {
-      throw new IllegalStateException("Record is not in the collection.");
+      throw new IllegalStateException("model.Record is not in the collection.");
     }
     if (!record.isArchived())
     {
@@ -215,7 +222,7 @@ public class ModelManager
     return "Borrowed";
   }
 
-  // Statistics
+  // model.Statistics
 
   public ArrayList<StatResult> getMostCommonGenres()
   {
@@ -237,7 +244,7 @@ public class ModelManager
     return statistics.getMostLentOutRecords(vault.getAllTrades(), Date.today());
   }
 
-  // Wishlist
+  // model.Wishlist
 
   public ArrayList<Record> getWishlist()
   {
@@ -272,7 +279,7 @@ public class ModelManager
 
     if (vault.getAllWishlist().findSameVinyl(record) == null)
     {
-      throw new IllegalStateException("Record is not in the wishlist.");
+      throw new IllegalStateException("model.Record is not in the wishlist.");
     }
 
     vault.getAllWishlist().removeRecord(record);
@@ -301,6 +308,7 @@ public class ModelManager
     return vault.getAllTrades().getHistory();
   }
 
+  // Trades still out whose due date has passed.
   public ArrayList<Trade> getOverdueTrades()
   {
     return vault.getAllTrades().getOverdueTrades(Date.today());
@@ -318,7 +326,7 @@ public class ModelManager
     }
     if (vault.getAllPersons().find(person) == null)
     {
-      throw new IllegalStateException("Person is not in the system.");
+      throw new IllegalStateException("model.Person is not in the system.");
     }
     if (record.isArchived())
     {
@@ -338,19 +346,22 @@ public class ModelManager
     }
   }
 
+  // Creates a 'Lent' trade. The record must already be in the collection.
   public void lendRecord(Record record, Person person, DateInterval interval, String notes)
   {
     checkNewTrade(record, person, interval);
 
     if (vault.getAllRecords().findSameVinyl(record) == null)
     {
-      throw new IllegalStateException("Record is not in the collection.");
+      throw new IllegalStateException("model.Record is not in the collection.");
     }
 
     vault.getAllTrades().addTrade(new Trade("Lent", record, person, interval, notes));
     save();
   }
 
+  // Creates a 'Borrowed' trade. If the record is not in the collection, it is added and marked, so it
+  // can be removed again when returned.
   public void borrowRecord(Record record, Person person, DateInterval interval, String notes)
   {
     checkNewTrade(record, person, interval);
@@ -367,15 +378,17 @@ public class ModelManager
     save();
   }
 
+  // Marks the loan as returned. A borrowed record that was only added to the collection because of
+  // the loan is removed from the collection again.
   public void returnRecord(Trade trade, Date returnDate)
   {
     if (trade == null)
     {
-      throw new IllegalArgumentException("Trade is required.");
+      throw new IllegalArgumentException("model.Trade is required.");
     }
     if (!vault.getAllTrades().getAllTrades().contains(trade))
     {
-      throw new IllegalStateException("Trade is not in the system.");
+      throw new IllegalStateException("model.Trade is not in the system.");
     }
 
     trade.returnRecord(returnDate);
@@ -396,11 +409,11 @@ public class ModelManager
   {
     if (trade == null)
     {
-      throw new IllegalArgumentException("Trade is required.");
+      throw new IllegalArgumentException("model.Trade is required.");
     }
     if (!vault.getAllTrades().getAllTrades().contains(trade))
     {
-      throw new IllegalStateException("Trade is not in the system.");
+      throw new IllegalStateException("model.Trade is not in the system.");
     }
 
     vault.getAllTrades().removeTrade(trade);
@@ -428,7 +441,7 @@ public class ModelManager
   {
     if (name == null || name.trim().isEmpty())
     {
-      throw new IllegalArgumentException("Grouping name is required.");
+      throw new IllegalArgumentException("model.Grouping name is required.");
     }
     if (vault.getAllGroupings().getGroupingByName(name) != null)
     {
@@ -445,7 +458,7 @@ public class ModelManager
 
     if (newName == null || newName.trim().isEmpty())
     {
-      throw new IllegalArgumentException("Grouping name is required.");
+      throw new IllegalArgumentException("model.Grouping name is required.");
     }
 
     Grouping existing = vault.getAllGroupings().getGroupingByName(newName);
@@ -464,7 +477,7 @@ public class ModelManager
 
     if (vault.getAllGroupings().getGroupingByName(grouping.getName()) == null)
     {
-      throw new IllegalStateException("Grouping is not in the system.");
+      throw new IllegalStateException("model.Grouping is not in the system.");
     }
 
     vault.getAllGroupings().removeGrouping(grouping);
@@ -477,7 +490,7 @@ public class ModelManager
 
     if (grouping.isArchived())
     {
-      throw new IllegalStateException("Grouping is already archived.");
+      throw new IllegalStateException("model.Grouping is already archived.");
     }
 
     grouping.archive();
@@ -490,7 +503,7 @@ public class ModelManager
 
     if (!grouping.isArchived())
     {
-      throw new IllegalStateException("Grouping is not archived.");
+      throw new IllegalStateException("model.Grouping is not archived.");
     }
 
     grouping.unarchive();
@@ -508,7 +521,7 @@ public class ModelManager
     }
     if (vault.getAllRecords().findSameVinyl(record) == null)
     {
-      throw new IllegalStateException("Record is not in the collection.");
+      throw new IllegalStateException("model.Record is not in the collection.");
     }
 
     grouping.addRecord(record);
@@ -521,6 +534,12 @@ public class ModelManager
     requireGrouping(grouping);
 
     grouping.removeRecord(record);
+    save();
+  }
+
+  // Saves changes made directly to a record or grouping object
+  public void saveChanges()
+  {
     save();
   }
 
@@ -550,7 +569,7 @@ public class ModelManager
 
     if (vault.getAllPersons().find(person) == null)
     {
-      throw new IllegalStateException("Person is not in the system.");
+      throw new IllegalStateException("model.Person is not in the system.");
     }
     if (hasActiveTradeWithPerson(person))
     {

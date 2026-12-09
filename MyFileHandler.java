@@ -1,3 +1,5 @@
+package utils;
+
 import parser.ParserException;
 import parser.XmlJsonParser;
 
@@ -9,6 +11,8 @@ import java.nio.file.StandardCopyOption;
 public class MyFileHandler
 {
   
+  // Saves to a temporary file first and only then replaces the real file, so a crash while saving
+  // cannot leave a half-written file behind.
   public static void writeToJson(String fileName, Object obj) throws IOException
   {
     XmlJsonParser parser = new XmlJsonParser();

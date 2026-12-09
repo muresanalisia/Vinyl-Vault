@@ -1,7 +1,11 @@
+package view;
+
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
+import model.ModelManager;
+import model.Record;
 
 import java.io.IOException;
 
@@ -16,13 +20,12 @@ public class ViewHandler
   private ArchiveViewController archiveViewController;
   private TradesViewController tradesViewController;
   private RecordViewController recordViewController;
+  private AddRecordViewController addRecordViewController;
+  private AddGroupingViewController addGroupingViewController;
+  private RecordListViewController recordListViewController;
+  private GroupingListViewController groupingListViewController;
+  private TradeViewController tradeViewController;
 
-  private Scene homeScene;
-  private Scene collectionScene;
-  private Scene wishlistScene;
-  private Scene archiveScene;
-  private Scene tradesScene;
-  private Scene recordScene;
 
   public ViewHandler(Stage stage, ModelManager modelManager)
   {
@@ -41,6 +44,11 @@ public class ViewHandler
       loadViewArchive();
       loadViewTrades();
       loadViewRecord();
+      loadViewAddRecord();
+      loadViewAddGrouping();
+      loadViewRecordList();
+      loadViewGroupingList();
+      loadViewTrade();
     }
     catch (IOException e)
     {
@@ -52,25 +60,46 @@ public class ViewHandler
     openView("home");
   }
 
-  // Switches to a screen by its name, e.g. "home" or "collection"
+  // Switches to a screen by its name, and refreshes it so it shows the latest data
   public void openView(String id)
   {
     switch (id)
     {
       case "home":
-        stage.setScene(homeScene);
+        homeViewController.reset();
+        stage.setScene(homeViewController.getScene());
         break;
       case "collection":
-        stage.setScene(collectionScene);
+        collectionViewController.reset();
+        stage.setScene(collectionViewController.getScene());
         break;
       case "wishlist":
-        stage.setScene(wishlistScene);
+        wishlistViewController.reset();
+        stage.setScene(wishlistViewController.getScene());
         break;
       case "archive":
-        stage.setScene(archiveScene);
+        archiveViewController.reset();
+        stage.setScene(archiveViewController.getScene());
         break;
       case "trades":
-        stage.setScene(tradesScene);
+        tradesViewController.reset();
+        stage.setScene(tradesViewController.getScene());
+        break;
+      case "addRecord":
+        addRecordViewController.startNew();
+        stage.setScene(addRecordViewController.getScene());
+        break;
+      case "addGrouping":
+        addGroupingViewController.reset();
+        stage.setScene(addGroupingViewController.getScene());
+        break;
+      case "seeAllCollection":
+        recordListViewController.reset();
+        stage.setScene(recordListViewController.getScene());
+        break;
+      case "seeAllGroupings":
+        groupingListViewController.reset();
+        stage.setScene(groupingListViewController.getScene());
         break;
       default:
         System.out.println("No screen called " + id + " yet.");
@@ -83,61 +112,111 @@ public class ViewHandler
   public void openRecordView(Record record)
   {
     recordViewController.setRecord(record);
-    stage.setScene(recordScene);
+    stage.setScene(recordViewController.getScene());
+    stage.show();
+  }
+
+  // Opens the add-record form, filled in with the record to edit
+  public void openEditRecordView(Record record)
+  {
+    addRecordViewController.startEdit(record);
+    stage.setScene(addRecordViewController.getScene());
+    stage.show();
+  }
+
+  // Opens the lend / borrow form for one record
+  public void openTradeView(Record record)
+  {
+    tradeViewController.startFor(record);
+    stage.setScene(tradeViewController.getScene());
     stage.show();
   }
 
   private void loadViewHome() throws IOException
   {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("HomeView.fxml"));
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/HomeView.fxml"));
     Region root = loader.load();
     homeViewController = loader.getController();
-    homeViewController.init(this, modelManager, root);
-    homeScene = new Scene(root);
+    homeViewController.init(this, new Scene(root), modelManager);
   }
 
   private void loadViewCollection() throws IOException
   {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("CollectionView.fxml"));
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/CollectionView.fxml"));
     Region root = loader.load();
     collectionViewController = loader.getController();
-    collectionViewController.init(this, modelManager, root);
-    collectionScene = new Scene(root);
+    collectionViewController.init(this, new Scene(root), modelManager);
   }
 
   private void loadViewWishlist() throws IOException
   {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("WishlistView.fxml"));
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/WishlistView.fxml"));
     Region root = loader.load();
     wishlistViewController = loader.getController();
-    wishlistViewController.init(this, modelManager, root);
-    wishlistScene = new Scene(root);
+    wishlistViewController.init(this, new Scene(root), modelManager);
   }
 
   private void loadViewArchive() throws IOException
   {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("ArchiveView.fxml"));
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/ArchiveView.fxml"));
     Region root = loader.load();
     archiveViewController = loader.getController();
-    archiveViewController.init(this, modelManager, root);
-    archiveScene = new Scene(root);
+    archiveViewController.init(this, new Scene(root), modelManager);
   }
 
   private void loadViewTrades() throws IOException
   {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("TradesView.fxml"));
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/TradesView.fxml"));
     Region root = loader.load();
     tradesViewController = loader.getController();
-    tradesViewController.init(this, modelManager);
-    tradesScene = new Scene(root);
+    tradesViewController.init(this, new Scene(root), modelManager);
   }
 
   private void loadViewRecord() throws IOException
   {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("RecordView.fxml"));
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/RecordView.fxml"));
     Region root = loader.load();
     recordViewController = loader.getController();
-    recordViewController.init(this, modelManager, root);
-    recordScene = new Scene(root);
+    recordViewController.init(this, new Scene(root), modelManager);
+  }
+
+  private void loadViewAddRecord() throws IOException
+  {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/AddRecordView.fxml"));
+    Region root = loader.load();
+    addRecordViewController = loader.getController();
+    addRecordViewController.init(this, new Scene(root), modelManager);
+  }
+
+  private void loadViewAddGrouping() throws IOException
+  {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/AddGroupingView.fxml"));
+    Region root = loader.load();
+    addGroupingViewController = loader.getController();
+    addGroupingViewController.init(this, new Scene(root), modelManager);
+  }
+
+  private void loadViewRecordList() throws IOException
+  {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/RecordListView.fxml"));
+    Region root = loader.load();
+    recordListViewController = loader.getController();
+    recordListViewController.init(this, new Scene(root), modelManager);
+  }
+
+  private void loadViewGroupingList() throws IOException
+  {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/GroupingListView.fxml"));
+    Region root = loader.load();
+    groupingListViewController = loader.getController();
+    groupingListViewController.init(this, new Scene(root), modelManager);
+  }
+
+  private void loadViewTrade() throws IOException
+  {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/TradeView.fxml"));
+    Region root = loader.load();
+    tradeViewController = loader.getController();
+    tradeViewController.init(this, new Scene(root), modelManager);
   }
 }

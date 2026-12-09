@@ -1,3 +1,5 @@
+package model;
+
 import java.util.ArrayList;
 
 public class TradeList
@@ -29,7 +31,8 @@ public class TradeList
     return tradeList;
   }
 
-  public Trade getActiveTradeForRecord(Record record)
+  // The trade that still has this record out, or null if it is in the collection.
+  public Trade getActiveTradeForRecord(model.Record record)
   {
     if (record == null)
         return null;
@@ -46,13 +49,14 @@ public class TradeList
     return null;
   }
 
-  public boolean isRecordBorrowed(Record record)
+  public boolean isRecordBorrowed(model.Record record)
   {
     Trade trade = getActiveTradeForRecord(record);
 
     return trade != null && trade.isBorrowed();
   }
 
+  // True if this person still has a record from an open trade.
   public boolean hasActiveTradeWithPerson(Person person)
 {
     if (person == null)
@@ -148,7 +152,7 @@ public class TradeList
     return results;
   }
 
-  public boolean isRecordLentOut(Record record)
+  public boolean isRecordLentOut(model.Record record)
   {
     Trade trade = getActiveTradeForRecord(record);
     return trade != null && trade.isLent();
@@ -160,6 +164,7 @@ public class TradeList
   }
 
   
+    // Searches the trades by one field. Artists are a list, so they are checked one by one.
     public ArrayList<Trade> search(String field, String text)
     {
     ArrayList<Trade> results = new ArrayList<>();
@@ -206,7 +211,7 @@ public class TradeList
                 toSearch = trade.getNotes();
                 break;
 
-        case "Person":
+        case "model.Person":
             toSearch = trade.getPerson().getName();
             break;
 

@@ -1,19 +1,26 @@
+package view;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.Region;
+import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
+import model.Grouping;
+import model.ModelManager;
+import model.Record;
+import model.StatResult;
+import model.Trade;
 
 public class CollectionViewController implements ViewController
 {
   private static final int PREVIEW_SIZE = 6;
 
-  private Region root;
+  private Scene scene;
   private ViewHandler viewHandler;
   private ModelManager modelManager;
 
@@ -28,11 +35,11 @@ public class CollectionViewController implements ViewController
   @FXML private Label artistTile;
   @FXML private Label lentOutTile;
 
-  public void init(ViewHandler viewHandler, ModelManager modelManager, Region root)
+  public void init(ViewHandler viewHandler, Scene scene, ModelManager modelManager)
   {
     this.viewHandler = viewHandler;
     this.modelManager = modelManager;
-    this.root = root;
+    this.scene = scene;
 
     if (fieldBox != null && fieldBox.getItems().isEmpty())
       fieldBox.getItems().addAll("All", "Title", "Artist", "Year", "Version", "Genre", "Barcode");
@@ -54,12 +61,25 @@ public class CollectionViewController implements ViewController
     showStatistics();
   }
 
+  // Searches when Search is pressed or Enter is hit. With nothing typed, it shows the collection,
+  // or everything if Include archive is ticked.
   @FXML private void onSearch()
   {
     String text = searchField.getText();
     if (text == null || text.trim().isEmpty())
     {
-      showCollection();
+      // With the box ticked, show archived records as well as the collection
+      if (includeArchiveBox.isSelected())
+      {
+        ArrayList<Record> everything = new ArrayList<Record>(modelManager.getActiveRecords());
+        everything.addAll(modelManager.getArchivedRecords());
+        showRecords(everything, false);
+        messageLabel.setText("");
+      }
+      else
+      {
+        showCollection();
+      }
       return;
     }
 
@@ -78,6 +98,7 @@ public class CollectionViewController implements ViewController
 
   private void showRecords(ArrayList<Record> records, boolean preview)
   {
+    records = Sorting.recordsByTitle(records);
     collectionCards.getChildren().clear();
 
     int shown = records.size();
@@ -110,11 +131,12 @@ public class CollectionViewController implements ViewController
     return card;
   }
 
+  // Shows up to six grouping cards. The full list is on the See all page.
   private void showGroupings()
   {
     groupingCards.getChildren().clear();
 
-    ArrayList<Grouping> groupings = modelManager.getGroupings();
+    ArrayList<Grouping> groupings = Sorting.groupingsByName(modelManager.getGroupings());
     int shown = groupings.size();
     if (shown > PREVIEW_SIZE)
       shown = PREVIEW_SIZE;
@@ -128,37 +150,46 @@ public class CollectionViewController implements ViewController
     }
   }
 
-  // Statistics tiles show counts, for example "86 Pop records"
+  // Each statistic is one line per result, e.g. "Rock - 2 records"
   private void showStatistics()
   {
-    genreTile.setText(countText(modelManager.getMostCommonGenres()) + " records");
-    decadeTile.setText(countText(modelManager.getMostCommonDecades()) + " records");
-    artistTile.setText(countText(modelManager.getMostCommonArtists()) + " records");
+    genreTile.setText(linesFor(modelManager.getMostCommonGenres()));
+    decadeTile.setText(linesFor(modelManager.getMostCommonDecades()));
+    artistTile.setText(linesFor(modelManager.getMostCommonArtists()));
 
     ArrayList<StatResult> lent = modelManager.getMostLentOutRecords();
     if (lent.isEmpty())
-      lentOutTile.setText("No data yet");
+    {
+      lentOutTile.setText("Nothing lent out in the last year");
+    }
     else
-      lentOutTile.setText(names(lent) + " lent out " + lent.get(0).getCount() + " times");
+    {
+      StringBuilder text = new StringBuilder();
+      for (StatResult result : lent)
+      {
+        if (text.length() > 0)
+          text.append("\n");
+        text.append(result.getName()).append("\nlent out ").append(result.getCount())
+            .append(result.getCount() == 1 ? " time" : " times");
+      }
+      lentOutTile.setText(text.toString());
+    }
   }
 
-  private String countText(ArrayList<StatResult> results)
+  // Turns each result into one line, e.g. 'Rock - 2 records'.
+  private String linesFor(ArrayList<StatResult> results)
   {
     if (results.isEmpty())
       return "No data yet";
-    return results.get(0).getCount() + " " + names(results);
-  }
-
-  private String names(ArrayList<StatResult> results)
-  {
-    String text = "";
-    for (int i = 0; i < results.size(); i++)
+    StringBuilder text = new StringBuilder();
+    for (StatResult result : results)
     {
-      if (i > 0)
-        text += " / ";
-      text += results.get(i).getName();
+      if (text.length() > 0)
+        text.append("\n");
+      text.append(result.getName()).append(" - ").append(result.getCount())
+          .append(result.getCount() == 1 ? " record" : " records");
     }
-    return text;
+    return text.toString();
   }
 
   @FXML private void onAddRecord()
@@ -183,8 +214,13 @@ public class CollectionViewController implements ViewController
     viewHandler.openView("seeAllGroupings");
   }
 
-  public Region getRoot()
+  @FXML private void onBack()
   {
-    return root;
+    viewHandler.openView("home");
+  }
+
+  public Scene getScene()
+  {
+    return scene;
   }
 }

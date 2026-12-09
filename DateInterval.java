@@ -1,3 +1,5 @@
+package model;
+
 public class DateInterval
 {
   private Date startDate, dueDate;
@@ -8,6 +10,7 @@ public class DateInterval
     this.dueDate = dueDate;
   }
 
+  // Used by the constructor and the setters: the due date cannot be before the start date.
   private static void check(Date startDate, Date dueDate)
   {
     if (startDate == null || dueDate == null)

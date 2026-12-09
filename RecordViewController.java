@@ -1,19 +1,27 @@
+package view;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.Region;
+import javafx.scene.Scene;
 import javafx.scene.layout.VBox;
+import model.ModelManager;
+import model.Record;
+import model.Trade;
+import model.Grouping;
+import java.util.ArrayList;
+import javafx.scene.control.ChoiceDialog;
+import javafx.scene.control.TextInputDialog;
 
 public class RecordViewController implements ViewController
 {
-  private Region root;
+  private Scene scene;
   private ViewHandler viewHandler;
   private ModelManager modelManager;
   private Record record;
 
-  @FXML private Label coverPlaceholder;
   @FXML private Label titleLabel;
   @FXML private Label artistLabel;
   @FXML private Label yearLabel;
@@ -27,34 +35,34 @@ public class RecordViewController implements ViewController
   @FXML private Label dueDateLabel;
   @FXML private Button archiveButton;
 
-  public void init(ViewHandler viewHandler, ModelManager modelManager, Region root)
+  public void init(ViewHandler viewHandler, Scene scene, ModelManager modelManager)
   {
     this.viewHandler = viewHandler;
     this.modelManager = modelManager;
-    this.root = root;
+    this.scene = scene;
     reset();
   }
 
-  // Called by the ViewHandler before this view is shown
+  // Called by the view.ViewHandler before this view is shown
   public void setRecord(Record record)
   {
     this.record = record;
     reset();
   }
 
+  // Shows the record's details. The loan section only appears while the record is lent out or borrowed.
   public void reset()
   {
     if (record == null || titleLabel == null)
       return;
 
-    coverPlaceholder.setText("No cover");
     titleLabel.setText(record.getTitle());
     artistLabel.setText(record.getArtistsText());
     yearLabel.setText(record.getYear() == 0 ? "Unknown" : "" + record.getYear());
     versionLabel.setText(record.getVersion());
     genreLabel.setText(String.join(", ", record.getGenres()));
     barcodeLabel.setText(record.getBarcode());
-    archiveButton.setDisable(record.isArchived());
+    archiveButton.setText(record.isArchived() ? "Unarchive" : "Archive");
 
     Trade trade = modelManager.getActiveTradeFor(record);
     if (trade == null)
@@ -78,14 +86,18 @@ public class RecordViewController implements ViewController
 
   @FXML private void onEdit()
   {
-    viewHandler.openView("edit");
+    viewHandler.openEditRecordView(record);
   }
 
+  // Archives the record, or puts it back into the collection if it is already archived.
   @FXML private void onArchive()
   {
     try
     {
-      modelManager.archiveRecord(record);
+      if (record.isArchived())
+        modelManager.unarchiveRecord(record);
+      else
+        modelManager.archiveRecord(record);
     }
     catch (IllegalStateException e)
     {
@@ -97,18 +109,67 @@ public class RecordViewController implements ViewController
     reset();
   }
 
+  // Lets you choose a grouping. If there are none yet, it asks for a name and creates one first.
   @FXML private void onAddToGrouping()
   {
-    viewHandler.openView("addToGrouping");
+    ArrayList<Grouping> groupings = Sorting.groupingsByName(modelManager.getGroupings());
+    if (groupings.isEmpty())
+    {
+      TextInputDialog newGrouping = new TextInputDialog();
+      newGrouping.setTitle("New grouping");
+      newGrouping.setHeaderText("You have no groupings yet. Name a new one:");
+      newGrouping.setContentText("Name:");
+      newGrouping.showAndWait().ifPresent(name ->
+      {
+        try
+        {
+          modelManager.createGrouping(name);
+          modelManager.addRecordToGrouping(record, modelManager.getGroupings().get(0));
+        }
+        catch (IllegalArgumentException | IllegalStateException e)
+        {
+          showError(e.getMessage());
+        }
+      });
+      return;
+    }
+
+    ChoiceDialog<Grouping> dialog = new ChoiceDialog<Grouping>(groupings.get(0), groupings);
+    dialog.setTitle("Add to a grouping");
+    dialog.setHeaderText(null);
+    dialog.setContentText("Grouping:");
+    dialog.showAndWait().ifPresent(grouping ->
+    {
+      try
+      {
+        modelManager.addRecordToGrouping(record, grouping);
+      }
+      catch (IllegalStateException e)
+      {
+        showError(e.getMessage());
+      }
+    });
+  }
+
+  @FXML private void onBack()
+  {
+    viewHandler.openView("collection");
+  }
+
+  private void showError(String message)
+  {
+    Alert error = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
+    error.setHeaderText(null);
+    error.showAndWait();
   }
 
   @FXML private void onTrade()
   {
-    viewHandler.openView("trade");
+    viewHandler.openTradeView(record);
   }
 
-  public Region getRoot()
+  public Scene getScene()
   {
-    return root;
+    return scene;
   }
 }

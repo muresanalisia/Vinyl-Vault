@@ -1,13 +1,15 @@
+package model;
+
 import java.util.ArrayList;
 
 public class Wishlist {
-    private ArrayList<Record> records;
+    private ArrayList<model.Record> records;
 
     public Wishlist(){
         records = new ArrayList<Record>();
     }
 
-    public Record findSameVinyl(Record other){
+    public model.Record findSameVinyl(model.Record other){
         for(int i=0; i<records.size(); i++){
             if(records.get(i).isSameVinyl(other)){
                 return records.get(i);
@@ -16,10 +18,10 @@ public class Wishlist {
         return null;
     }
 
-    public void addRecord(Record record){
+    public void addRecord(model.Record record){
         if(record == null)
         {
-            throw new IllegalArgumentException("Record is missing");
+            throw new IllegalArgumentException("model.Record is missing");
         }
         if(findSameVinyl(record) != null){
             throw new IllegalStateException("This record is already in the wishlist.");
@@ -27,15 +29,15 @@ public class Wishlist {
         records.add(record);
     }
 
-    public void removeRecord(Record record){
+    public void removeRecord(model.Record record){
         records.remove(record);
     }
 
-    public Record getRecord(int index){
+    public model.Record getRecord(int index){
         return records.get(index);
     }
 
-    public ArrayList<Record> getAllRecords(){
+    public ArrayList<model.Record> getAllRecords(){
         return records;
     }
 
@@ -43,11 +45,12 @@ public class Wishlist {
         return records.size();
     }
 
-    public ArrayList<Record> search(String field, String text){
-        ArrayList<Record> results = new ArrayList<>();
+    // The same search as the collection, but only over the wishlist.
+    public ArrayList<model.Record> search(String field, String text){
+        ArrayList<model.Record> results = new ArrayList<>();
         String searchText = text == null ? "" : text.toLowerCase().trim();
 
-        for(Record record : records){
+        for(model.Record record : records){
             if(RecordList.matches(record, field, searchText)){
                 results.add(record);
             }

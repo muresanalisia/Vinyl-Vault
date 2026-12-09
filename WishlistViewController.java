@@ -1,3 +1,5 @@
+package view;
+
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -8,13 +10,15 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.Region;
+import javafx.scene.Scene;
 
 import java.util.ArrayList;
+import model.ModelManager;
+import model.Record;
 
 public class WishlistViewController implements ViewController
 {
-  private Region root;
+  private Scene scene;
   private ViewHandler viewHandler;
   private ModelManager modelManager;
 
@@ -39,11 +43,11 @@ public class WishlistViewController implements ViewController
 
   @FXML private Label messageLabel;
 
-  public void init(ViewHandler viewHandler, ModelManager modelManager, Region root)
+  public void init(ViewHandler viewHandler, Scene scene, ModelManager modelManager)
   {
     this.viewHandler = viewHandler;
     this.modelManager = modelManager;
-    this.root = root;
+    this.scene = scene;
 
     if (wishlistTable != null)
     {
@@ -75,6 +79,7 @@ public class WishlistViewController implements ViewController
 
   private void showRecords(ArrayList<Record> records)
   {
+    records = Sorting.recordsByTitle(records);
     wishlistTable.setItems(FXCollections.observableArrayList(records));
   }
 
@@ -118,7 +123,7 @@ public class WishlistViewController implements ViewController
 
     try
     {
-      // Record checks title, artist(s), genre(s), year and barcode itself
+      // model.Record checks title, artist(s), genre(s), year and barcode itself
       ArrayList<String> artists = splitList(artistField.getText());
       ArrayList<String> genres = splitList(genreField.getText());
       Record record = new Record(titleField.getText(), artists, year,
@@ -186,8 +191,8 @@ public class WishlistViewController implements ViewController
     versionField.clear();
   }
 
-  public Region getRoot()
+  public Scene getScene()
   {
-    return root;
+    return scene;
   }
 }

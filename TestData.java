@@ -1,3 +1,9 @@
+package utils;
+
+import model.Grouping;
+import model.Person;
+import model.Record;
+import model.VinylVault;
 import parser.ParserException;
 import parser.XmlJsonParser;
 
@@ -5,6 +11,7 @@ import java.util.ArrayList;
 
 public class TestData
 {
+  // Development scratch code. The app does not start from here.
   static void main(String[] args)
   {
     XmlJsonParser x = new XmlJsonParser();

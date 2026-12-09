@@ -10,6 +10,36 @@
         "name": "Mads Nielsen",
         "email": "mads@example.com",
         "phone": "+4521334455"
+      },
+      {
+        "name": "Anamaria",
+        "email": "anaskdj@fja.cko",
+        "phone": "12456743"
+      },
+      {
+        "name": "AESD",
+        "email": "ASDGDDFF@ashd.ciom",
+        "phone": "112467543"
+      },
+      {
+        "name": "Sofie Berg",
+        "email": "sofie@example.com",
+        "phone": "+4530112244"
+      },
+      {
+        "name": "Lars Holm",
+        "email": "lars@example.com",
+        "phone": "+4540998877"
+      },
+      {
+        "name": "Maja Kristensen",
+        "email": "maja@example.com",
+        "phone": "+4553221100"
+      },
+      {
+        "name": "Tobias Jensen",
+        "email": "tobias@example.com",
+        "phone": "+4520887766"
       }
     ]
   },
@@ -49,9 +79,363 @@
             "year": 2027
           }
         },
+        "returnDate": {
+          "day": 25,
+          "month": 12,
+          "year": 2026
+        },
         "recordBarcode": "081227946729",
         "personEmail": "anna@example.com",
         "addedByBorrow": false
+      },
+      {
+        "type": "Lent",
+        "notes": "",
+        "record": {
+          "title": "Kind of Blue",
+          "version": "Stereo",
+          "barcode": "888072323581",
+          "artists": [
+            "Miles Davis"
+          ],
+          "genres": [
+            "Jazz"
+          ],
+          "year": 1959,
+          "archived": false
+        },
+        "person": {
+          "name": "Anamaria",
+          "email": "anaskdj@fja.cko",
+          "phone": "12456743"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 9,
+            "month": 12,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 9,
+            "month": 12,
+            "year": 2026
+          }
+        },
+        "returnDate": {
+          "day": 11,
+          "month": 12,
+          "year": 2026
+        },
+        "recordBarcode": "888072323581",
+        "personEmail": "anaskdj@fja.cko",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Lent",
+        "notes": "Overdue, please return",
+        "record": {
+          "title": "Kind of Blue",
+          "version": "Stereo",
+          "barcode": "888072323581",
+          "artists": [
+            "Miles Davis"
+          ],
+          "genres": [
+            "Jazz"
+          ],
+          "year": 1959,
+          "archived": false
+        },
+        "person": {
+          "name": "Mads Nielsen",
+          "email": "mads@example.com",
+          "phone": "+4521334455"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 1,
+            "month": 11,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 15,
+            "month": 11,
+            "year": 2026
+          }
+        },
+        "recordBarcode": "888072323581",
+        "personEmail": "mads@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Lent",
+        "notes": "Overdue",
+        "record": {
+          "title": "Abbey Road",
+          "version": "Original",
+          "barcode": "602537136816",
+          "artists": [
+            "The Beatles"
+          ],
+          "genres": [
+            "Rock"
+          ],
+          "year": 1969,
+          "archived": false
+        },
+        "person": {
+          "name": "Sofie Berg",
+          "email": "sofie@example.com",
+          "phone": "+4530112244"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 20,
+            "month": 10,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 3,
+            "month": 11,
+            "year": 2026
+          }
+        },
+        "recordBarcode": "602537136816",
+        "personEmail": "sofie@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Borrowed",
+        "notes": "Overdue",
+        "record": {
+          "title": "Revolver",
+          "version": "Stereo",
+          "barcode": "600000000002",
+          "artists": [
+            "The Beatles"
+          ],
+          "genres": [
+            "Rock"
+          ],
+          "year": 1966,
+          "archived": false
+        },
+        "person": {
+          "name": "Lars Holm",
+          "email": "lars@example.com",
+          "phone": "+4540998877"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 25,
+            "month": 10,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 8,
+            "month": 11,
+            "year": 2026
+          }
+        },
+        "recordBarcode": "600000000002",
+        "personEmail": "lars@example.com",
+        "addedByBorrow": true
+      },
+      {
+        "type": "Lent",
+        "notes": "Sunday pick-up",
+        "record": {
+          "title": "Random Access Memories",
+          "version": "Standard",
+          "barcode": "887254731213",
+          "artists": [
+            "Daft Punk"
+          ],
+          "genres": [
+            "Electronic",
+            "Disco"
+          ],
+          "year": 2013,
+          "archived": false
+        },
+        "person": {
+          "name": "Maja Kristensen",
+          "email": "maja@example.com",
+          "phone": "+4553221100"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 5,
+            "month": 12,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 5,
+            "month": 1,
+            "year": 2027
+          }
+        },
+        "recordBarcode": "887254731213",
+        "personEmail": "maja@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Borrowed",
+        "notes": "",
+        "record": {
+          "title": "Let It Bleed",
+          "version": "Mono",
+          "barcode": "600000000005",
+          "artists": [
+            "The Rolling Stones"
+          ],
+          "genres": [
+            "Rock"
+          ],
+          "year": 1969,
+          "archived": false
+        },
+        "person": {
+          "name": "Tobias Jensen",
+          "email": "tobias@example.com",
+          "phone": "+4520887766"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 7,
+            "month": 12,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 21,
+            "month": 12,
+            "year": 2026
+          }
+        },
+        "recordBarcode": "600000000005",
+        "personEmail": "tobias@example.com",
+        "addedByBorrow": true
+      },
+      {
+        "type": "Lent",
+        "notes": "",
+        "record": {
+          "title": "Sign o' the Times",
+          "version": "Original",
+          "barcode": "600000000021",
+          "artists": [
+            "Prince"
+          ],
+          "genres": [
+            "Pop"
+          ],
+          "year": 1987,
+          "archived": false
+        },
+        "person": {
+          "name": "Lars Holm",
+          "email": "lars@example.com",
+          "phone": "+4540998877"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 8,
+            "month": 12,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 8,
+            "month": 1,
+            "year": 2027
+          }
+        },
+        "recordBarcode": "600000000021",
+        "personEmail": "lars@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Lent",
+        "notes": "",
+        "record": {
+          "title": "The Dark Side of the Moon",
+          "version": "Original",
+          "barcode": "600000000000",
+          "artists": [
+            "Pink Floyd"
+          ],
+          "genres": [
+            "Rock"
+          ],
+          "year": 1973,
+          "archived": false
+        },
+        "person": {
+          "name": "Sofie Berg",
+          "email": "sofie@example.com",
+          "phone": "+4530112244"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 1,
+            "month": 9,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 1,
+            "month": 10,
+            "year": 2026
+          }
+        },
+        "recordBarcode": "600000000000",
+        "personEmail": "sofie@example.com",
+        "addedByBorrow": false,
+        "returnDate": {
+          "day": 28,
+          "month": 9,
+          "year": 2026
+        }
+      },
+      {
+        "type": "Lent",
+        "notes": "Late return",
+        "record": {
+          "title": "Nevermind",
+          "version": "Original",
+          "barcode": "600000000056",
+          "artists": [
+            "Nirvana"
+          ],
+          "genres": [
+            "Grunge"
+          ],
+          "year": 1991,
+          "archived": false
+        },
+        "person": {
+          "name": "Tobias Jensen",
+          "email": "tobias@example.com",
+          "phone": "+4520887766"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 15,
+            "month": 8,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 15,
+            "month": 9,
+            "year": 2026
+          }
+        },
+        "recordBarcode": "600000000056",
+        "personEmail": "tobias@example.com",
+        "addedByBorrow": false,
+        "returnDate": {
+          "day": 20,
+          "month": 9,
+          "year": 2026
+        }
       }
     ]
   },
@@ -122,6 +506,1241 @@
           "Folk"
         ],
         "year": 1971,
+        "archived": false
+      },
+      {
+        "title": "The Dark Side of the Moon",
+        "version": "Original",
+        "barcode": "600000000000",
+        "artists": [
+          "Pink Floyd"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1973,
+        "archived": false
+      },
+      {
+        "title": "Led Zeppelin IV",
+        "version": "Remaster",
+        "barcode": "600000000001",
+        "artists": [
+          "Led Zeppelin"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1971,
+        "archived": false
+      },
+      {
+        "title": "Revolver",
+        "version": "Stereo",
+        "barcode": "600000000002",
+        "artists": [
+          "The Beatles"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1966,
+        "archived": false
+      },
+      {
+        "title": "Sgt. Pepper's Lonely Hearts Club Band",
+        "version": "Standard",
+        "barcode": "600000000003",
+        "artists": [
+          "The Beatles"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1967,
+        "archived": false
+      },
+      {
+        "title": "The White Album",
+        "version": "Reissue",
+        "barcode": "600000000004",
+        "artists": [
+          "The Beatles"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1968,
+        "archived": false
+      },
+      {
+        "title": "Let It Bleed",
+        "version": "Mono",
+        "barcode": "600000000005",
+        "artists": [
+          "The Rolling Stones"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1969,
+        "archived": false
+      },
+      {
+        "title": "Who's Next",
+        "version": "Deluxe",
+        "barcode": "600000000006",
+        "artists": [
+          "The Who"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1971,
+        "archived": false
+      },
+      {
+        "title": "Electric Ladyland",
+        "version": "Original",
+        "barcode": "600000000007",
+        "artists": [
+          "Jimi Hendrix"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1968,
+        "archived": false
+      },
+      {
+        "title": "Blood on the Tracks",
+        "version": "Remaster",
+        "barcode": "600000000008",
+        "artists": [
+          "Bob Dylan"
+        ],
+        "genres": [
+          "Folk"
+        ],
+        "year": 1975,
+        "archived": false
+      },
+      {
+        "title": "Court and Spark",
+        "version": "Stereo",
+        "barcode": "600000000009",
+        "artists": [
+          "Joni Mitchell"
+        ],
+        "genres": [
+          "Folk"
+        ],
+        "year": 1974,
+        "archived": false
+      },
+      {
+        "title": "Harvest",
+        "version": "Standard",
+        "barcode": "600000000010",
+        "artists": [
+          "Neil Young"
+        ],
+        "genres": [
+          "Folk"
+        ],
+        "year": 1972,
+        "archived": false
+      },
+      {
+        "title": "Bridge over Troubled Water",
+        "version": "Reissue",
+        "barcode": "600000000011",
+        "artists": [
+          "Simon & Garfunkel"
+        ],
+        "genres": [
+          "Folk"
+        ],
+        "year": 1970,
+        "archived": false
+      },
+      {
+        "title": "Tapestry",
+        "version": "Mono",
+        "barcode": "600000000012",
+        "artists": [
+          "Carole King"
+        ],
+        "genres": [
+          "Pop"
+        ],
+        "year": 1971,
+        "archived": false
+      },
+      {
+        "title": "Songs in the Key of Life",
+        "version": "Deluxe",
+        "barcode": "600000000013",
+        "artists": [
+          "Stevie Wonder"
+        ],
+        "genres": [
+          "Soul"
+        ],
+        "year": 1976,
+        "archived": false
+      },
+      {
+        "title": "Let's Get It On",
+        "version": "Original",
+        "barcode": "600000000014",
+        "artists": [
+          "Marvin Gaye"
+        ],
+        "genres": [
+          "Soul"
+        ],
+        "year": 1973,
+        "archived": false
+      },
+      {
+        "title": "Lady Soul",
+        "version": "Remaster",
+        "barcode": "600000000015",
+        "artists": [
+          "Aretha Franklin"
+        ],
+        "genres": [
+          "Soul"
+        ],
+        "year": 1968,
+        "archived": false
+      },
+      {
+        "title": "Otis Blue",
+        "version": "Stereo",
+        "barcode": "600000000016",
+        "artists": [
+          "Otis Redding"
+        ],
+        "genres": [
+          "Soul"
+        ],
+        "year": 1965,
+        "archived": false
+      },
+      {
+        "title": "Super Fly",
+        "version": "Standard",
+        "barcode": "600000000017",
+        "artists": [
+          "Curtis Mayfield"
+        ],
+        "genres": [
+          "Soul"
+        ],
+        "year": 1972,
+        "archived": false
+      },
+      {
+        "title": "There's a Riot Goin' On",
+        "version": "Reissue",
+        "barcode": "600000000018",
+        "artists": [
+          "Sly and the Family Stone"
+        ],
+        "genres": [
+          "Funk"
+        ],
+        "year": 1971,
+        "archived": false
+      },
+      {
+        "title": "Mothership Connection",
+        "version": "Mono",
+        "barcode": "600000000019",
+        "artists": [
+          "Parliament"
+        ],
+        "genres": [
+          "Funk"
+        ],
+        "year": 1975,
+        "archived": false
+      },
+      {
+        "title": "That's the Way of the World",
+        "version": "Deluxe",
+        "barcode": "600000000020",
+        "artists": [
+          "Earth, Wind & Fire"
+        ],
+        "genres": [
+          "Funk"
+        ],
+        "year": 1975,
+        "archived": false
+      },
+      {
+        "title": "Sign o' the Times",
+        "version": "Original",
+        "barcode": "600000000021",
+        "artists": [
+          "Prince"
+        ],
+        "genres": [
+          "Pop"
+        ],
+        "year": 1987,
+        "archived": false
+      },
+      {
+        "title": "Off the Wall",
+        "version": "Remaster",
+        "barcode": "600000000022",
+        "artists": [
+          "Michael Jackson"
+        ],
+        "genres": [
+          "Pop"
+        ],
+        "year": 1979,
+        "archived": false
+      },
+      {
+        "title": "Like a Virgin",
+        "version": "Stereo",
+        "barcode": "600000000023",
+        "artists": [
+          "Madonna"
+        ],
+        "genres": [
+          "Pop"
+        ],
+        "year": 1984,
+        "archived": false
+      },
+      {
+        "title": "Whitney Houston",
+        "version": "Standard",
+        "barcode": "600000000024",
+        "artists": [
+          "Whitney Houston"
+        ],
+        "genres": [
+          "Pop"
+        ],
+        "year": 1985,
+        "archived": false
+      },
+      {
+        "title": "Hounds of Love",
+        "version": "Reissue",
+        "barcode": "600000000025",
+        "artists": [
+          "Kate Bush"
+        ],
+        "genres": [
+          "Pop"
+        ],
+        "year": 1985,
+        "archived": false
+      },
+      {
+        "title": "Low",
+        "version": "Mono",
+        "barcode": "600000000026",
+        "artists": [
+          "David Bowie"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1977,
+        "archived": false
+      },
+      {
+        "title": "The Rise and Fall of Ziggy Stardust and the Spiders from Mars",
+        "version": "Deluxe",
+        "barcode": "600000000027",
+        "artists": [
+          "David Bowie"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1972,
+        "archived": false
+      },
+      {
+        "title": "Remain in Light",
+        "version": "Original",
+        "barcode": "600000000028",
+        "artists": [
+          "Talking Heads"
+        ],
+        "genres": [
+          "New wave"
+        ],
+        "year": 1980,
+        "archived": false
+      },
+      {
+        "title": "Fear of Music",
+        "version": "Remaster",
+        "barcode": "600000000029",
+        "artists": [
+          "Talking Heads"
+        ],
+        "genres": [
+          "New wave"
+        ],
+        "year": 1979,
+        "archived": false
+      },
+      {
+        "title": "London Calling",
+        "version": "Stereo",
+        "barcode": "600000000030",
+        "artists": [
+          "The Clash"
+        ],
+        "genres": [
+          "Punk"
+        ],
+        "year": 1979,
+        "archived": false
+      },
+      {
+        "title": "Never Mind the Bollocks",
+        "version": "Standard",
+        "barcode": "600000000031",
+        "artists": [
+          "Sex Pistols"
+        ],
+        "genres": [
+          "Punk"
+        ],
+        "year": 1977,
+        "archived": false
+      },
+      {
+        "title": "Ramones",
+        "version": "Reissue",
+        "barcode": "600000000032",
+        "artists": [
+          "Ramones"
+        ],
+        "genres": [
+          "Punk"
+        ],
+        "year": 1976,
+        "archived": false
+      },
+      {
+        "title": "Horses",
+        "version": "Mono",
+        "barcode": "600000000033",
+        "artists": [
+          "Patti Smith"
+        ],
+        "genres": [
+          "Punk"
+        ],
+        "year": 1975,
+        "archived": false
+      },
+      {
+        "title": "Marquee Moon",
+        "version": "Deluxe",
+        "barcode": "600000000034",
+        "artists": [
+          "Television"
+        ],
+        "genres": [
+          "Punk"
+        ],
+        "year": 1977,
+        "archived": false
+      },
+      {
+        "title": "The Velvet Underground & Nico",
+        "version": "Original",
+        "barcode": "600000000035",
+        "artists": [
+          "The Velvet Underground"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1967,
+        "archived": false
+      },
+      {
+        "title": "L.A. Woman",
+        "version": "Remaster",
+        "barcode": "600000000036",
+        "artists": [
+          "The Doors"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1971,
+        "archived": false
+      },
+      {
+        "title": "Disraeli Gears",
+        "version": "Stereo",
+        "barcode": "600000000037",
+        "artists": [
+          "Cream"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1967,
+        "archived": false
+      },
+      {
+        "title": "Surrealistic Pillow",
+        "version": "Standard",
+        "barcode": "600000000038",
+        "artists": [
+          "Jefferson Airplane"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1967,
+        "archived": false
+      },
+      {
+        "title": "The Band",
+        "version": "Reissue",
+        "barcode": "600000000039",
+        "artists": [
+          "The Band"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1969,
+        "archived": false
+      },
+      {
+        "title": "Cosmo's Factory",
+        "version": "Mono",
+        "barcode": "600000000040",
+        "artists": [
+          "Creedence Clearwater Revival"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1970,
+        "archived": false
+      },
+      {
+        "title": "Pronounced Leh-nerd Skin-nerd",
+        "version": "Deluxe",
+        "barcode": "600000000041",
+        "artists": [
+          "Lynyrd Skynyrd"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1973,
+        "archived": false
+      },
+      {
+        "title": "Back in Black",
+        "version": "Original",
+        "barcode": "600000000042",
+        "artists": [
+          "AC/DC"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1980,
+        "archived": false
+      },
+      {
+        "title": "A Night at the Opera",
+        "version": "Remaster",
+        "barcode": "600000000043",
+        "artists": [
+          "Queen"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1975,
+        "archived": false
+      },
+      {
+        "title": "News of the World",
+        "version": "Stereo",
+        "barcode": "600000000044",
+        "artists": [
+          "Queen"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1977,
+        "archived": false
+      },
+      {
+        "title": "Hotel California",
+        "version": "Standard",
+        "barcode": "600000000045",
+        "artists": [
+          "Eagles"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1976,
+        "archived": false
+      },
+      {
+        "title": "Breakfast in America",
+        "version": "Reissue",
+        "barcode": "600000000046",
+        "artists": [
+          "Supertramp"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1979,
+        "archived": false
+      },
+      {
+        "title": "Brothers in Arms",
+        "version": "Mono",
+        "barcode": "600000000047",
+        "artists": [
+          "Dire Straits"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1985,
+        "archived": false
+      },
+      {
+        "title": "Selling England by the Pound",
+        "version": "Deluxe",
+        "barcode": "600000000048",
+        "artists": [
+          "Genesis"
+        ],
+        "genres": [
+          "Prog rock"
+        ],
+        "year": 1973,
+        "archived": false
+      },
+      {
+        "title": "Close to the Edge",
+        "version": "Original",
+        "barcode": "600000000049",
+        "artists": [
+          "Yes"
+        ],
+        "genres": [
+          "Prog rock"
+        ],
+        "year": 1972,
+        "archived": false
+      },
+      {
+        "title": "In the Court of the Crimson King",
+        "version": "Remaster",
+        "barcode": "600000000050",
+        "artists": [
+          "King Crimson"
+        ],
+        "genres": [
+          "Prog rock"
+        ],
+        "year": 1969,
+        "archived": false
+      },
+      {
+        "title": "Brain Salad Surgery",
+        "version": "Stereo",
+        "barcode": "600000000051",
+        "artists": [
+          "Emerson, Lake & Palmer"
+        ],
+        "genres": [
+          "Prog rock"
+        ],
+        "year": 1973,
+        "archived": false
+      },
+      {
+        "title": "Moving Pictures",
+        "version": "Standard",
+        "barcode": "600000000052",
+        "artists": [
+          "Rush"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1981,
+        "archived": false
+      },
+      {
+        "title": "Doolittle",
+        "version": "Reissue",
+        "barcode": "600000000053",
+        "artists": [
+          "Pixies"
+        ],
+        "genres": [
+          "Alternative"
+        ],
+        "year": 1989,
+        "archived": false
+      },
+      {
+        "title": "Daydream Nation",
+        "version": "Mono",
+        "barcode": "600000000054",
+        "artists": [
+          "Sonic Youth"
+        ],
+        "genres": [
+          "Alternative"
+        ],
+        "year": 1988,
+        "archived": false
+      },
+      {
+        "title": "Automatic for the People",
+        "version": "Deluxe",
+        "barcode": "600000000055",
+        "artists": [
+          "R.E.M."
+        ],
+        "genres": [
+          "Alternative"
+        ],
+        "year": 1992,
+        "archived": false
+      },
+      {
+        "title": "Nevermind",
+        "version": "Original",
+        "barcode": "600000000056",
+        "artists": [
+          "Nirvana"
+        ],
+        "genres": [
+          "Grunge"
+        ],
+        "year": 1991,
+        "archived": false
+      },
+      {
+        "title": "Ten",
+        "version": "Remaster",
+        "barcode": "600000000057",
+        "artists": [
+          "Pearl Jam"
+        ],
+        "genres": [
+          "Grunge"
+        ],
+        "year": 1991,
+        "archived": false
+      },
+      {
+        "title": "Superunknown",
+        "version": "Stereo",
+        "barcode": "600000000058",
+        "artists": [
+          "Soundgarden"
+        ],
+        "genres": [
+          "Grunge"
+        ],
+        "year": 1994,
+        "archived": false
+      },
+      {
+        "title": "OK Computer",
+        "version": "Standard",
+        "barcode": "600000000059",
+        "artists": [
+          "Radiohead"
+        ],
+        "genres": [
+          "Alternative"
+        ],
+        "year": 1997,
+        "archived": false
+      },
+      {
+        "title": "Kid A",
+        "version": "Reissue",
+        "barcode": "600000000060",
+        "artists": [
+          "Radiohead"
+        ],
+        "genres": [
+          "Electronic"
+        ],
+        "year": 2000,
+        "archived": false
+      },
+      {
+        "title": "Mezzanine",
+        "version": "Mono",
+        "barcode": "600000000061",
+        "artists": [
+          "Massive Attack"
+        ],
+        "genres": [
+          "Trip hop"
+        ],
+        "year": 1998,
+        "archived": false
+      },
+      {
+        "title": "Discovery",
+        "version": "Deluxe",
+        "barcode": "600000000062",
+        "artists": [
+          "Daft Punk"
+        ],
+        "genres": [
+          "Electronic"
+        ],
+        "year": 2001,
+        "archived": false
+      },
+      {
+        "title": "Moon Safari",
+        "version": "Original",
+        "barcode": "600000000063",
+        "artists": [
+          "Air"
+        ],
+        "genres": [
+          "Electronic"
+        ],
+        "year": 1998,
+        "archived": false
+      },
+      {
+        "title": "Selected Ambient Works 85-92",
+        "version": "Remaster",
+        "barcode": "600000000064",
+        "artists": [
+          "Aphex Twin"
+        ],
+        "genres": [
+          "Electronic"
+        ],
+        "year": 1992,
+        "archived": false
+      },
+      {
+        "title": "The Man-Machine",
+        "version": "Stereo",
+        "barcode": "600000000065",
+        "artists": [
+          "Kraftwerk"
+        ],
+        "genres": [
+          "Electronic"
+        ],
+        "year": 1978,
+        "archived": false
+      },
+      {
+        "title": "Trans-Europe Express",
+        "version": "Standard",
+        "barcode": "600000000066",
+        "artists": [
+          "Kraftwerk"
+        ],
+        "genres": [
+          "Electronic"
+        ],
+        "year": 1977,
+        "archived": false
+      },
+      {
+        "title": "Violator",
+        "version": "Reissue",
+        "barcode": "600000000067",
+        "artists": [
+          "Depeche Mode"
+        ],
+        "genres": [
+          "Synth pop"
+        ],
+        "year": 1990,
+        "archived": false
+      },
+      {
+        "title": "Power, Corruption & Lies",
+        "version": "Mono",
+        "barcode": "600000000068",
+        "artists": [
+          "New Order"
+        ],
+        "genres": [
+          "Synth pop"
+        ],
+        "year": 1983,
+        "archived": false
+      },
+      {
+        "title": "The Queen Is Dead",
+        "version": "Deluxe",
+        "barcode": "600000000069",
+        "artists": [
+          "The Smiths"
+        ],
+        "genres": [
+          "Indie"
+        ],
+        "year": 1986,
+        "archived": false
+      },
+      {
+        "title": "Unknown Pleasures",
+        "version": "Original",
+        "barcode": "600000000070",
+        "artists": [
+          "Joy Division"
+        ],
+        "genres": [
+          "Post-punk"
+        ],
+        "year": 1979,
+        "archived": false
+      },
+      {
+        "title": "Disintegration",
+        "version": "Remaster",
+        "barcode": "600000000071",
+        "artists": [
+          "The Cure"
+        ],
+        "genres": [
+          "Alternative"
+        ],
+        "year": 1989,
+        "archived": false
+      },
+      {
+        "title": "(What's the Story) Morning Glory?",
+        "version": "Stereo",
+        "barcode": "600000000072",
+        "artists": [
+          "Oasis"
+        ],
+        "genres": [
+          "Britpop"
+        ],
+        "year": 1995,
+        "archived": false
+      },
+      {
+        "title": "Parklife",
+        "version": "Standard",
+        "barcode": "600000000073",
+        "artists": [
+          "Blur"
+        ],
+        "genres": [
+          "Britpop"
+        ],
+        "year": 1994,
+        "archived": false
+      },
+      {
+        "title": "Whatever People Say I Am, That's What I'm Not",
+        "version": "Reissue",
+        "barcode": "600000000074",
+        "artists": [
+          "Arctic Monkeys"
+        ],
+        "genres": [
+          "Indie rock"
+        ],
+        "year": 2006,
+        "archived": false
+      },
+      {
+        "title": "Back to Black",
+        "version": "Mono",
+        "barcode": "600000000075",
+        "artists": [
+          "Amy Winehouse"
+        ],
+        "genres": [
+          "Soul"
+        ],
+        "year": 2006,
+        "archived": false
+      },
+      {
+        "title": "19",
+        "version": "Deluxe",
+        "barcode": "600000000076",
+        "artists": [
+          "Adele"
+        ],
+        "genres": [
+          "Soul"
+        ],
+        "year": 2008,
+        "archived": false
+      },
+      {
+        "title": "The Miseducation of Lauryn Hill",
+        "version": "Original",
+        "barcode": "600000000077",
+        "artists": [
+          "Lauryn Hill"
+        ],
+        "genres": [
+          "Hip hop"
+        ],
+        "year": 1998,
+        "archived": false
+      },
+      {
+        "title": "Aquemini",
+        "version": "Remaster",
+        "barcode": "600000000078",
+        "artists": [
+          "Outkast"
+        ],
+        "genres": [
+          "Hip hop"
+        ],
+        "year": 1998,
+        "archived": false
+      },
+      {
+        "title": "Illmatic",
+        "version": "Stereo",
+        "barcode": "600000000079",
+        "artists": [
+          "Nas"
+        ],
+        "genres": [
+          "Hip hop"
+        ],
+        "year": 1994,
+        "archived": false
+      },
+      {
+        "title": "The Low End Theory",
+        "version": "Standard",
+        "barcode": "600000000080",
+        "artists": [
+          "A Tribe Called Quest"
+        ],
+        "genres": [
+          "Hip hop"
+        ],
+        "year": 1991,
+        "archived": false
+      },
+      {
+        "title": "It Takes a Nation of Millions to Hold Us Back",
+        "version": "Reissue",
+        "barcode": "600000000081",
+        "artists": [
+          "Public Enemy"
+        ],
+        "genres": [
+          "Hip hop"
+        ],
+        "year": 1988,
+        "archived": false
+      },
+      {
+        "title": "Bitches Brew",
+        "version": "Mono",
+        "barcode": "600000000082",
+        "artists": [
+          "Miles Davis"
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "year": 1970,
+        "archived": false
+      },
+      {
+        "title": "Blue Train",
+        "version": "Deluxe",
+        "barcode": "600000000083",
+        "artists": [
+          "John Coltrane"
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "year": 1958,
+        "archived": false
+      },
+      {
+        "title": "Brilliant Corners",
+        "version": "Original",
+        "barcode": "600000000084",
+        "artists": [
+          "Thelonious Monk"
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "year": 1957,
+        "archived": false
+      },
+      {
+        "title": "Mingus Ah Um",
+        "version": "Remaster",
+        "barcode": "600000000085",
+        "artists": [
+          "Charles Mingus"
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "year": 1959,
+        "archived": false
+      },
+      {
+        "title": "Head Hunters",
+        "version": "Stereo",
+        "barcode": "600000000086",
+        "artists": [
+          "Herbie Hancock"
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "year": 1973,
+        "archived": false
+      },
+      {
+        "title": "Ella and Louis",
+        "version": "Standard",
+        "barcode": "600000000087",
+        "artists": [
+          "Ella Fitzgerald"
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "year": 1956,
+        "archived": false
+      },
+      {
+        "title": "Wild Is the Wind",
+        "version": "Reissue",
+        "barcode": "600000000088",
+        "artists": [
+          "Nina Simone"
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "year": 1966,
+        "archived": false
+      },
+      {
+        "title": "Blue Light 'til Dawn",
+        "version": "Mono",
+        "barcode": "600000000089",
+        "artists": [
+          "Cassandra Wilson"
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "year": 1993,
+        "archived": false
+      },
+      {
+        "title": "Baduizm",
+        "version": "Deluxe",
+        "barcode": "600000000090",
+        "artists": [
+          "Erykah Badu"
+        ],
+        "genres": [
+          "Neo soul"
+        ],
+        "year": 1997,
+        "archived": false
+      },
+      {
+        "title": "Voodoo",
+        "version": "Original",
+        "barcode": "600000000091",
+        "artists": [
+          "D'Angelo"
+        ],
+        "genres": [
+          "Neo soul"
+        ],
+        "year": 2000,
+        "archived": false
+      },
+      {
+        "title": "Currents",
+        "version": "Remaster",
+        "barcode": "600000000092",
+        "artists": [
+          "Tame Impala"
+        ],
+        "genres": [
+          "Psychedelic"
+        ],
+        "year": 2015,
+        "archived": false
+      },
+      {
+        "title": "Fleet Foxes",
+        "version": "Stereo",
+        "barcode": "600000000093",
+        "artists": [
+          "Fleet Foxes"
+        ],
+        "genres": [
+          "Folk"
+        ],
+        "year": 2008,
+        "archived": true
+      },
+      {
+        "title": "For Emma, Forever Ago",
+        "version": "Standard",
+        "barcode": "600000000094",
+        "artists": [
+          "Bon Iver"
+        ],
+        "genres": [
+          "Folk"
+        ],
+        "year": 2007,
         "archived": true
       }
     ]
@@ -153,10 +1772,381 @@
         ],
         "year": 1994,
         "archived": false
+      },
+      {
+        "title": "Wish You Were Here",
+        "version": "Original",
+        "barcode": "",
+        "artists": [
+          "Pink Floyd"
+        ],
+        "genres": [
+          "Rock"
+        ],
+        "year": 1975,
+        "archived": false
+      },
+      {
+        "title": "Innervisions",
+        "version": "Original",
+        "barcode": "",
+        "artists": [
+          "Stevie Wonder"
+        ],
+        "genres": [
+          "Soul"
+        ],
+        "year": 1973,
+        "archived": false
+      },
+      {
+        "title": "In a Silent Way",
+        "version": "Original",
+        "barcode": "",
+        "artists": [
+          "Miles Davis"
+        ],
+        "genres": [
+          "Jazz"
+        ],
+        "year": 1969,
+        "archived": false
+      },
+      {
+        "title": "In Rainbows",
+        "version": "Standard",
+        "barcode": "",
+        "artists": [
+          "Radiohead"
+        ],
+        "genres": [
+          "Alternative"
+        ],
+        "year": 2007,
+        "archived": false
+      },
+      {
+        "title": "Closer",
+        "version": "Original",
+        "barcode": "",
+        "artists": [
+          "Joy Division"
+        ],
+        "genres": [
+          "Post-punk"
+        ],
+        "year": 1980,
+        "archived": false
+      },
+      {
+        "title": "To Pimp a Butterfly",
+        "version": "Standard",
+        "barcode": "",
+        "artists": [
+          "Kendrick Lamar"
+        ],
+        "genres": [
+          "Hip hop"
+        ],
+        "year": 2015,
+        "archived": false
+      },
+      {
+        "title": "Homogenic",
+        "version": "Original",
+        "barcode": "",
+        "artists": [
+          "Bjork"
+        ],
+        "genres": [
+          "Electronic"
+        ],
+        "year": 1997,
+        "archived": false
+      },
+      {
+        "title": "Is This It",
+        "version": "Original",
+        "barcode": "",
+        "artists": [
+          "The Strokes"
+        ],
+        "genres": [
+          "Indie rock"
+        ],
+        "year": 2001,
+        "archived": false
       }
     ]
   },
   "allGroupings": {
-    "groupings": []
+    "groupings": [
+      {
+        "name": "Favourites",
+        "archived": false,
+        "records": [
+          {
+            "title": "Abbey Road",
+            "version": "Original",
+            "barcode": "602537136816",
+            "artists": [
+              "The Beatles"
+            ],
+            "genres": [
+              "Rock"
+            ],
+            "year": 1969,
+            "archived": false
+          },
+          {
+            "title": "Kind of Blue",
+            "version": "Stereo",
+            "barcode": "888072323581",
+            "artists": [
+              "Miles Davis"
+            ],
+            "genres": [
+              "Jazz"
+            ],
+            "year": 1959,
+            "archived": false
+          },
+          {
+            "title": "Random Access Memories",
+            "version": "Standard",
+            "barcode": "887254731213",
+            "artists": [
+              "Daft Punk"
+            ],
+            "genres": [
+              "Electronic",
+              "Disco"
+            ],
+            "year": 2013,
+            "archived": false
+          },
+          {
+            "title": "Revolver",
+            "version": "Stereo",
+            "barcode": "600000000002",
+            "artists": [
+              "The Beatles"
+            ],
+            "genres": [
+              "Rock"
+            ],
+            "year": 1966,
+            "archived": false
+          },
+          {
+            "title": "Harvest",
+            "version": "Standard",
+            "barcode": "600000000010",
+            "artists": [
+              "Neil Young"
+            ],
+            "genres": [
+              "Folk"
+            ],
+            "year": 1972,
+            "archived": false
+          }
+        ]
+      },
+      {
+        "name": "Sunday mornings",
+        "archived": false,
+        "records": [
+          {
+            "title": "Kind of Blue",
+            "version": "Stereo",
+            "barcode": "888072323581",
+            "artists": [
+              "Miles Davis"
+            ],
+            "genres": [
+              "Jazz"
+            ],
+            "year": 1959,
+            "archived": false
+          },
+          {
+            "title": "Blue Train",
+            "version": "Deluxe",
+            "barcode": "600000000083",
+            "artists": [
+              "John Coltrane"
+            ],
+            "genres": [
+              "Jazz"
+            ],
+            "year": 1958,
+            "archived": false
+          },
+          {
+            "title": "Brilliant Corners",
+            "version": "Original",
+            "barcode": "600000000084",
+            "artists": [
+              "Thelonious Monk"
+            ],
+            "genres": [
+              "Jazz"
+            ],
+            "year": 1957,
+            "archived": false
+          },
+          {
+            "title": "Mingus Ah Um",
+            "version": "Remaster",
+            "barcode": "600000000085",
+            "artists": [
+              "Charles Mingus"
+            ],
+            "genres": [
+              "Jazz"
+            ],
+            "year": 1959,
+            "archived": false
+          }
+        ]
+      },
+      {
+        "name": "1970s",
+        "archived": false,
+        "records": [
+          {
+            "title": "The Dark Side of the Moon",
+            "version": "Original",
+            "barcode": "600000000000",
+            "artists": [
+              "Pink Floyd"
+            ],
+            "genres": [
+              "Rock"
+            ],
+            "year": 1973,
+            "archived": false
+          },
+          {
+            "title": "Hotel California",
+            "version": "Standard",
+            "barcode": "600000000045",
+            "artists": [
+              "Eagles"
+            ],
+            "genres": [
+              "Rock"
+            ],
+            "year": 1976,
+            "archived": false
+          },
+          {
+            "title": "Rumours",
+            "version": "Remaster",
+            "barcode": "081227946729",
+            "artists": [
+              "Fleetwood Mac"
+            ],
+            "genres": [
+              "Rock",
+              "Pop"
+            ],
+            "year": 1977,
+            "archived": false
+          },
+          {
+            "title": "Harvest",
+            "version": "Standard",
+            "barcode": "600000000010",
+            "artists": [
+              "Neil Young"
+            ],
+            "genres": [
+              "Folk"
+            ],
+            "year": 1972,
+            "archived": false
+          }
+        ]
+      },
+      {
+        "name": "To sell",
+        "archived": false,
+        "records": [
+          {
+            "title": "Nevermind",
+            "version": "Original",
+            "barcode": "600000000056",
+            "artists": [
+              "Nirvana"
+            ],
+            "genres": [
+              "Grunge"
+            ],
+            "year": 1991,
+            "archived": false
+          },
+          {
+            "title": "Ten",
+            "version": "Remaster",
+            "barcode": "600000000057",
+            "artists": [
+              "Pearl Jam"
+            ],
+            "genres": [
+              "Grunge"
+            ],
+            "year": 1991,
+            "archived": false
+          },
+          {
+            "title": "Superunknown",
+            "version": "Stereo",
+            "barcode": "600000000058",
+            "artists": [
+              "Soundgarden"
+            ],
+            "genres": [
+              "Grunge"
+            ],
+            "year": 1994,
+            "archived": false
+          }
+        ]
+      },
+      {
+        "name": "Old rock",
+        "archived": true,
+        "records": [
+          {
+            "title": "Led Zeppelin IV",
+            "version": "Remaster",
+            "barcode": "600000000001",
+            "artists": [
+              "Led Zeppelin"
+            ],
+            "genres": [
+              "Rock"
+            ],
+            "year": 1971,
+            "archived": false
+          },
+          {
+            "title": "Who's Next",
+            "version": "Deluxe",
+            "barcode": "600000000006",
+            "artists": [
+              "The Who"
+            ],
+            "genres": [
+              "Rock"
+            ],
+            "year": 1971,
+            "archived": false
+          }
+        ]
+      }
+    ]
   }
 }

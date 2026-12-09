@@ -1,9 +1,12 @@
+package model;
+
 import java.time.LocalDate;
 
 public class Date
 {
   private int day, month, year;
 
+  // Rejects impossible dates
   public Date(int day, int month, int year)
   {
     if (year < 1 || year > 9999)
@@ -18,6 +21,7 @@ public class Date
     this.year = year;
   }
 
+  // Reads a date written as DD.MM.YYYY.
   public static Date parse(String text)
   {
     if (text == null)
@@ -36,6 +40,7 @@ public class Date
     }
   }
 
+  // Goes back a number of years. 29 February becomes 28 February if the earlier year is not a leap year.
   public Date minusYears(int years)
   {
     int newYear = year - years;
@@ -74,6 +79,7 @@ public class Date
     return other.isBefore(this);
   }
 
+  // Days from this date to the given date. Negative if the given date is earlier.
   public int daysUntil(Date date)
   {
     return date.totalDays() - this.totalDays();
@@ -106,6 +112,7 @@ public class Date
     return day + "." + month + "." + year;
   }
 
+  // Leap years are divisible by 4, except century years, which must also be divisible by 400.
   public static boolean isLeapYear(int year)
   {
     if (year %4 != 0)
@@ -133,6 +140,7 @@ public class Date
     }
   }
 
+  // Counts the days from year 1 up to this date. Subtracting two of these gives the days between them.
   public int totalDays()
   {
     int total = this.day;

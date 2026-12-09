@@ -1,3 +1,5 @@
+package model;
+
 import java.util.ArrayList;
 
 public class Statistics
@@ -6,7 +8,7 @@ public class Statistics
   // within the last year). Several results if there is a tie.
   public ArrayList<StatResult> getMostLentOutRecords(TradeList trades, Date today)
   {
-    ArrayList<Record> records = new ArrayList<>();
+    ArrayList<model.Record> records = new ArrayList<>();
     ArrayList<Integer> counts = new ArrayList<>();
 
     if (trades == null || today == null)
@@ -22,7 +24,7 @@ public class Statistics
       if (trade.getDateInterval().getStartDate().isBefore(oneYearAgo))
         continue;
 
-      Record record = trade.getRecord();
+      model.Record record = trade.getRecord();
       int index = records.indexOf(record);
       if (index != -1)
         counts.set(index, counts.get(index) + 1);
@@ -45,7 +47,7 @@ public class Statistics
     {
       if (counts.get(i) == maxCount && maxCount > 0)
       {
-        Record record = records.get(i);
+        model.Record record = records.get(i);
 
         String name = record.getTitle() + " (" + record.getArtistsText();
         if (record.getYear() != 0)
@@ -59,24 +61,26 @@ public class Statistics
     return mostLent;
   }
 
+  // A record with two genres counts once for each genre.
   public ArrayList<StatResult> getMostCommonGenres(RecordList records)
   {
     ArrayList<String> genres = new ArrayList<>();
     if (records != null)
     {
-      ArrayList<Record> active = records.getActiveRecords();
+      ArrayList<model.Record> active = records.getActiveRecords();
       for (int i = 0; i < active.size(); i++)
         genres.addAll(active.get(i).getGenres());
     }
     return mostCommon(genres);
   }
 
+  // Records without a year are left out.
   public ArrayList<StatResult> getMostCommonDecades(RecordList records)
   {
     ArrayList<String> decades = new ArrayList<>();
     if (records != null)
     {
-      ArrayList<Record> active = records.getActiveRecords();
+      ArrayList<model.Record> active = records.getActiveRecords();
       for (int i = 0; i < active.size(); i++)
       {
         if (active.get(i).getYear() != 0)

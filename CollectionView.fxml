@@ -11,16 +11,18 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="CollectionViewController">
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="view.CollectionViewController">
   <VBox spacing="16">
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Button text="Back" onAction="#onBack"/>
 
     <!-- Search bar -->
     <HBox spacing="10">
       <ComboBox fx:id="fieldBox"/>
       <TextField fx:id="searchField" promptText="Search..." HBox.hgrow="ALWAYS" onAction="#onSearch"/>
-      <CheckBox fx:id="includeArchiveBox" text="Include archive"/>
+      <CheckBox fx:id="includeArchiveBox" text="Include archive" onAction="#onSearch"/>
       <Button text="Search" onAction="#onSearch"/>
     </HBox>
     <Label fx:id="messageLabel"/>
@@ -44,10 +46,22 @@
     <!-- My statistics -->
     <Label text="My statistics" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
     <FlowPane hgap="10" vgap="10">
-      <Label fx:id="genreTile" prefWidth="180" wrapText="true" style="-fx-border-color: gray; -fx-padding: 12;"/>
-      <Label fx:id="decadeTile" prefWidth="180" wrapText="true" style="-fx-border-color: gray; -fx-padding: 12;"/>
-      <Label fx:id="artistTile" prefWidth="180" wrapText="true" style="-fx-border-color: gray; -fx-padding: 12;"/>
-      <Label fx:id="lentOutTile" prefWidth="180" wrapText="true" style="-fx-border-color: gray; -fx-padding: 12;"/>
+      <VBox spacing="6" prefWidth="260" style="-fx-border-color: gray; -fx-padding: 12;">
+        <Label text="Most common genre" style="-fx-font-weight: bold;"/>
+        <Label fx:id="genreTile" wrapText="true" maxWidth="Infinity"/>
+      </VBox>
+      <VBox spacing="6" prefWidth="260" style="-fx-border-color: gray; -fx-padding: 12;">
+        <Label text="Most common decade" style="-fx-font-weight: bold;"/>
+        <Label fx:id="decadeTile" wrapText="true" maxWidth="Infinity"/>
+      </VBox>
+      <VBox spacing="6" prefWidth="260" style="-fx-border-color: gray; -fx-padding: 12;">
+        <Label text="Most common artist(s)" style="-fx-font-weight: bold;"/>
+        <Label fx:id="artistTile" wrapText="true" maxWidth="Infinity"/>
+      </VBox>
+      <VBox spacing="6" prefWidth="260" style="-fx-border-color: gray; -fx-padding: 12;">
+        <Label text="Most lent-out record(s)" style="-fx-font-weight: bold;"/>
+        <Label fx:id="lentOutTile" wrapText="true" maxWidth="Infinity"/>
+      </VBox>
     </FlowPane>
   </VBox>
 </ScrollPane>

@@ -1,3 +1,5 @@
+package model;
+
 import java.util.ArrayList;
 
 public class Record {
@@ -36,6 +38,7 @@ public class Record {
     return cleaned;
   }
 
+  // Years before 1877 are rejected, because that is when sound recording began. 0 means unknown.
   private static int checkYear(int year) {
     int currentYear = Date.today().getYear();
     if (year != 0 && (year < 1877 || year > currentYear))
@@ -47,6 +50,7 @@ public class Record {
     return version == null ? "" : version.trim();
   }
 
+  // A barcode is 8 to 14 digits. An empty barcode is allowed.
   private static String checkBarcode(String barcode) {
     if (barcode == null || barcode.isBlank())
       return "";

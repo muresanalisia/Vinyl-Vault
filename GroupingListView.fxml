@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="view.GroupingListViewController">
+  <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+  <HBox spacing="10">
+    <Button text="Back" onAction="#onBack"/>
+    <Label text="My groupings" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+  </HBox>
+  <Label fx:id="messageLabel" style="-fx-text-fill: red;"/>
+
+  <TableView fx:id="groupingTable" prefHeight="200">
+    <columns>
+      <TableColumn fx:id="groupingNameColumn" text="Name" prefWidth="300"/>
+    </columns>
+  </TableView>
+  <HBox spacing="10">
+    <Button text="Archive grouping" onAction="#onArchive"/>
+    <Button text="Add record to grouping" onAction="#onAddRecord"/>
+  </HBox>
+
+  <Label fx:id="recordsHeading" text="Records in this grouping" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+  <TableView fx:id="recordTable" prefHeight="250">
+    <columns>
+      <TableColumn fx:id="titleColumn" text="Title" prefWidth="250"/>
+      <TableColumn fx:id="artistColumn" text="Artist(s)" prefWidth="200"/>
+    </columns>
+  </TableView>
+  <Button text="Remove selected record from grouping" onAction="#onRemoveRecord"/>
+</VBox>

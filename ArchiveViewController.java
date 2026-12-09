@@ -1,3 +1,5 @@
+package view;
+
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
@@ -6,13 +8,16 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.layout.Region;
+import javafx.scene.Scene;
 
 import java.util.ArrayList;
+import model.Grouping;
+import model.ModelManager;
+import model.Record;
 
 public class ArchiveViewController implements ViewController
 {
-  private Region root;
+  private Scene scene;
   private ViewHandler viewHandler;
   private ModelManager modelManager;
 
@@ -33,11 +38,11 @@ public class ArchiveViewController implements ViewController
 
   @FXML private Label messageLabel;
 
-  public void init(ViewHandler viewHandler, ModelManager modelManager, Region root)
+  public void init(ViewHandler viewHandler, Scene scene, ModelManager modelManager)
   {
     this.viewHandler = viewHandler;
     this.modelManager = modelManager;
-    this.root = root;
+    this.scene = scene;
 
     if (recordTable != null)
     {
@@ -70,11 +75,13 @@ public class ArchiveViewController implements ViewController
 
   private void showRecords(ArrayList<Record> records)
   {
+    records = Sorting.recordsByTitle(records);
     recordTable.setItems(FXCollections.observableArrayList(records));
   }
 
   private void showGroupings(ArrayList<Grouping> groupings)
   {
+    groupings = Sorting.groupingsByName(groupings);
     groupingTable.setItems(FXCollections.observableArrayList(groupings));
   }
 
@@ -97,7 +104,7 @@ public class ArchiveViewController implements ViewController
   @FXML private void onSearchGroupings()
   {
     messageLabel.setText("");
-    // Partial, ignores case, empty shows everything (GroupingList handles that)
+    // Partial, ignores case, empty shows everything (model.GroupingList handles that)
     ArrayList<Grouping> results = modelManager.searchArchivedGroupings(groupingSearchField.getText());
     showGroupings(results);
     if (results.isEmpty())
@@ -153,8 +160,8 @@ public class ArchiveViewController implements ViewController
     viewHandler.openView("home");
   }
 
-  public Region getRoot()
+  public Scene getScene()
   {
-    return root;
+    return scene;
   }
 }
