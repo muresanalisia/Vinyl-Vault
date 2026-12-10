@@ -24,21 +24,9 @@ public class DateInterval
     return startDate;
   }
 
-  public void setStartDate(Date startDate)
-  {
-    check(startDate, dueDate);
-    this.startDate = startDate;
-  }
-
   public Date getDueDate()
   {
     return dueDate;
-  }
-
-  public void setDueDate(Date dueDate)
-  {
-    check(startDate, dueDate);
-    this.dueDate = dueDate;
   }
 
   public boolean equals(Object obj)

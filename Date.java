@@ -21,25 +21,6 @@ public class Date
     this.year = year;
   }
 
-  // Reads a date written as DD.MM.YYYY.
-  public static Date parse(String text)
-  {
-    if (text == null)
-      throw new IllegalArgumentException("Date is missing");
-    String[] parts = text.trim().split("\\.");
-    if (parts.length != 3)
-      throw new IllegalArgumentException("Date must be of format DD.MM.YYYY");
-    try
-    {
-      return new Date(Integer.parseInt(parts[0].trim()),
-          Integer.parseInt(parts[1].trim()), Integer.parseInt(parts[2].trim()));
-    }
-    catch (NumberFormatException e)
-    {
-      throw new IllegalArgumentException("Date must only contain numbers.");
-    }
-  }
-
   // Goes back a number of years. 29 February becomes 28 February if the earlier year is not a leap year.
   public Date minusYears(int years)
   {
@@ -77,12 +58,6 @@ public class Date
   public boolean after(Date other)
   {
     return other.isBefore(this);
-  }
-
-  // Days from this date to the given date. Negative if the given date is earlier.
-  public int daysUntil(Date date)
-  {
-    return date.totalDays() - this.totalDays();
   }
 
   public Date copy()
@@ -140,18 +115,4 @@ public class Date
     }
   }
 
-  // Counts the days from year 1 up to this date. Subtracting two of these gives the days between them.
-  public int totalDays()
-  {
-    int total = this.day;
-    for (int y = 1; y < this.year; y++) {
-      if(isLeapYear(y))
-        total += 366;
-      else total += 365;
-    }
-    for (int m = 1; m < this.month; m++) {
-      total += daysInMonth(m, this.year);
-    }
-    return total;
-  }
 }

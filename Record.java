@@ -123,11 +123,6 @@ public class Record {
     return (year / 10) * 10 + "s";
   }
 
-  // A record in the collection needs a barcode, a year and a version too
-  public boolean hasAllDetails() {
-    return !barcode.isEmpty() && year != 0 && !version.isEmpty();
-  }
-
   // Same vinyl = same barcode and version, or (without barcodes) same title, artists and version
   public boolean isSameVinyl(Record other) {
     if (other == null)

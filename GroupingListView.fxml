@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
@@ -18,9 +19,15 @@
   </HBox>
   <Label fx:id="messageLabel" style="-fx-text-fill: red;"/>
 
+  <HBox spacing="10">
+    <TextField fx:id="groupingSearchField" promptText="Search groupings..." HBox.hgrow="ALWAYS" onAction="#onSearchGroupings"/>
+    <Button text="Search" onAction="#onSearchGroupings"/>
+  </HBox>
+
   <TableView fx:id="groupingTable" prefHeight="200">
     <columns>
       <TableColumn fx:id="groupingNameColumn" text="Name" prefWidth="300"/>
+      <TableColumn fx:id="groupingSizeColumn" text="Records" prefWidth="120"/>
     </columns>
   </TableView>
   <HBox spacing="10">
@@ -28,7 +35,7 @@
     <Button text="Add record to grouping" onAction="#onAddRecord"/>
   </HBox>
 
-  <Label fx:id="recordsHeading" text="Records in this grouping" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+  <Label text="Records in this grouping" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
   <TableView fx:id="recordTable" prefHeight="250">
     <columns>
       <TableColumn fx:id="titleColumn" text="Title" prefWidth="250"/>

@@ -49,13 +49,6 @@ public class TradeList
     return null;
   }
 
-  public boolean isRecordBorrowed(model.Record record)
-  {
-    Trade trade = getActiveTradeForRecord(record);
-
-    return trade != null && trade.isBorrowed();
-  }
-
   // True if this person still has a record from an open trade.
   public boolean hasActiveTradeWithPerson(Person person)
 {
@@ -124,38 +117,6 @@ public class TradeList
     }
 
     return overdueTrades;
-  }
-
-  public ArrayList<Trade> getTradesByPerson(Person person)
-  {
-    ArrayList<Trade> results = new ArrayList<>();
-
-    for (Trade trade : tradeList)
-    {
-      if (trade.getPerson().equals(person))
-        results.add(trade);
-    }
-
-    return results;
-  }
-
-  public ArrayList<Trade> getTradesByRecord(Record record)
-  {
-    ArrayList<Trade> results = new ArrayList<>();
-
-    for (Trade trade : tradeList)
-    {
-      if (trade.getRecord().equals(record))
-        results.add(trade);
-    }
-
-    return results;
-  }
-
-  public boolean isRecordLentOut(model.Record record)
-  {
-    Trade trade = getActiveTradeForRecord(record);
-    return trade != null && trade.isLent();
   }
 
   public int size()

@@ -29,11 +29,18 @@ public class CollectionViewController implements ViewController
   @FXML private CheckBox includeArchiveBox;
   @FXML private Label messageLabel;
   @FXML private FlowPane collectionCards;
+  @FXML private TextField groupingSearchField;
+  @FXML private Label groupingMessageLabel;
   @FXML private FlowPane groupingCards;
   @FXML private Label genreTile;
   @FXML private Label decadeTile;
   @FXML private Label artistTile;
   @FXML private Label lentOutTile;
+  @FXML private Label totalTile;
+  @FXML private Label oldestNewestTile;
+  @FXML private Label neverLentTile;
+  @FXML private Label largestGroupingTile;
+  @FXML private Label currentlyOutTile;
 
   public void init(ViewHandler viewHandler, Scene scene, ModelManager modelManager)
   {
@@ -55,9 +62,11 @@ public class CollectionViewController implements ViewController
     searchField.clear();
     fieldBox.setValue("All");
     includeArchiveBox.setSelected(false);
+    groupingSearchField.clear();
+    groupingMessageLabel.setText("");
 
     showCollection();
-    showGroupings();
+    showGroupings("");
     showStatistics();
   }
 
@@ -131,14 +140,25 @@ public class CollectionViewController implements ViewController
     return card;
   }
 
-  // Shows up to six grouping cards. The full list is on the See all page.
-  private void showGroupings()
+  // Searches the groupings by name when Search is pressed or Enter is hit.
+  @FXML private void onSearchGroupings()
+  {
+    String text = groupingSearchField.getText();
+    showGroupings(text == null ? "" : text.trim());
+  }
+
+  // Shows up to six grouping cards when nothing is typed. The full list is on the See all page.
+  // With a search text, shows every grouping whose name contains it.
+  private void showGroupings(String searchText)
   {
     groupingCards.getChildren().clear();
 
-    ArrayList<Grouping> groupings = Sorting.groupingsByName(modelManager.getGroupings());
+    ArrayList<Grouping> groupings = Sorting.groupingsByName(
+        searchText.isEmpty() ? modelManager.getGroupings() : modelManager.searchGroupings(searchText));
+    groupingMessageLabel.setText(groupings.isEmpty() && !searchText.isEmpty() ? "No matching groupings found." : "");
+
     int shown = groupings.size();
-    if (shown > PREVIEW_SIZE)
+    if (searchText.isEmpty() && shown > PREVIEW_SIZE)
       shown = PREVIEW_SIZE;
 
     for (int i = 0; i < shown; i++)
@@ -174,6 +194,69 @@ public class CollectionViewController implements ViewController
       }
       lentOutTile.setText(text.toString());
     }
+
+    showTotals();
+    showOldestAndNewest();
+    showNeverLentOut();
+    largestGroupingTile.setText(linesFor(modelManager.getLargestGroupings()));
+    showCurrentlyOut();
+  }
+
+  // Active and archived counts, e.g. "96 in collection" and "5 archived"
+  private void showTotals()
+  {
+    totalTile.setText(modelManager.getActiveRecords().size() + " in collection\n"
+        + modelManager.getArchivedRecords().size() + " archived");
+  }
+
+  private void showOldestAndNewest()
+  {
+    Record oldest = modelManager.getOldestRecord();
+    Record newest = modelManager.getNewestRecord();
+    if (oldest == null)
+    {
+      oldestNewestTile.setText("No data yet");
+      return;
+    }
+    oldestNewestTile.setText("Oldest: " + recordLine(oldest) + "\nNewest: " + recordLine(newest));
+  }
+
+  // e.g. "Abbey Road - The Beatles (1969)"
+  private String recordLine(Record record)
+  {
+    return record.getTitle() + " - " + record.getArtistsText() + " (" + record.getYear() + ")";
+  }
+
+  // Lists up to ten records, then says how many more there are
+  private void showNeverLentOut()
+  {
+    ArrayList<Record> neverLent = Sorting.recordsByTitle(modelManager.getNeverLentOutRecords());
+    if (neverLent.isEmpty())
+    {
+      neverLentTile.setText("Every record has been lent out");
+      return;
+    }
+
+    StringBuilder text = new StringBuilder(neverLent.size() == 1 ? "1 record" : neverLent.size() + " records");
+    int shown = Math.min(neverLent.size(), 10);
+    for (int i = 0; i < shown; i++)
+      text.append("\n").append(recordLine(neverLent.get(i)));
+    if (neverLent.size() > shown)
+      text.append("\n...and ").append(neverLent.size() - shown).append(" more");
+    neverLentTile.setText(text.toString());
+  }
+
+  // One line per loan that is still open, lent out first, then borrowed
+  private void showCurrentlyOut()
+  {
+    StringBuilder text = new StringBuilder();
+    for (Trade trade : Sorting.tradesByStart(modelManager.getActiveLentTrades()))
+      text.append(text.length() > 0 ? "\n" : "")
+          .append(trade.getRecord().getTitle()).append(" - lent to ").append(trade.getPerson().getName());
+    for (Trade trade : Sorting.tradesByStart(modelManager.getActiveBorrowedTrades()))
+      text.append(text.length() > 0 ? "\n" : "")
+          .append(trade.getRecord().getTitle()).append(" - borrowed from ").append(trade.getPerson().getName());
+    currentlyOutTile.setText(text.length() == 0 ? "Nothing out at the moment" : text.toString());
   }
 
   // Turns each result into one line, e.g. 'Rock - 2 records'.

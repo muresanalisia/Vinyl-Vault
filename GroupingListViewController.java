@@ -1,20 +1,29 @@
 package view;
 
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.ChoiceDialog;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.Scene;
+import javafx.scene.layout.VBox;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.ArrayList;
 
 import model.Grouping;
 import model.ModelManager;
 import model.Record;
+import model.RecordList;
 
 // Shows the active groupings (the "See all" page for groupings)
 public class GroupingListViewController implements ViewController
@@ -25,10 +34,12 @@ public class GroupingListViewController implements ViewController
 
   @FXML private TableView<Grouping> groupingTable;
   @FXML private TableColumn<Grouping, String> groupingNameColumn;
+  @FXML private TableColumn<Grouping, Integer> groupingSizeColumn;
   @FXML private TableView<Record> recordTable;
   @FXML private TableColumn<Record, String> titleColumn;
   @FXML private TableColumn<Record, String> artistColumn;
   @FXML private Label messageLabel;
+  @FXML private TextField groupingSearchField;
 
   public void init(ViewHandler viewHandler, Scene scene, ModelManager modelManager)
   {
@@ -37,6 +48,7 @@ public class GroupingListViewController implements ViewController
     this.scene = scene;
 
     groupingNameColumn.setCellValueFactory(new PropertyValueFactory<Grouping, String>("name"));
+    groupingSizeColumn.setCellValueFactory(cell -> new SimpleObjectProperty<Integer>(cell.getValue().size()));
     titleColumn.setCellValueFactory(new PropertyValueFactory<Record, String>("title"));
     artistColumn.setCellValueFactory(new PropertyValueFactory<Record, String>("artistsText"));
 
@@ -51,7 +63,21 @@ public class GroupingListViewController implements ViewController
     if (groupingTable == null)
       return;
     messageLabel.setText("");
+    groupingSearchField.clear();
     groupingTable.setItems(FXCollections.observableArrayList(Sorting.groupingsByName(modelManager.getGroupings())));
+    showRecords(groupingTable.getSelectionModel().getSelectedItem());
+  }
+
+  // Filters the groupings by name when Search is pressed or Enter is hit. Empty text shows them all.
+  @FXML private void onSearchGroupings()
+  {
+    messageLabel.setText("");
+    String text = groupingSearchField.getText() == null ? "" : groupingSearchField.getText().trim();
+    java.util.ArrayList<Grouping> found = text.isEmpty()
+        ? modelManager.getGroupings() : modelManager.searchGroupings(text);
+    groupingTable.setItems(FXCollections.observableArrayList(Sorting.groupingsByName(found)));
+    if (found.isEmpty())
+      messageLabel.setText("No matching groupings found.");
     showRecords(groupingTable.getSelectionModel().getSelectedItem());
   }
 
@@ -85,7 +111,7 @@ public class GroupingListViewController implements ViewController
     reset();
   }
 
-  // Only offers records that are not already in this grouping.
+  // Only offers records that are not already in this grouping. A search box above the list filters them.
   @FXML private void onAddRecord()
   {
     messageLabel.setText("");
@@ -96,29 +122,62 @@ public class GroupingListViewController implements ViewController
       return;
     }
 
-    // Only records that are not in this grouping yet, shown as "Title - Artist"
-    Map<String, Record> choices = new LinkedHashMap<>();
+    ArrayList<Record> candidates = new ArrayList<>();
     for (Record record : Sorting.recordsByTitle(modelManager.getActiveRecords()))
     {
       if (!grouping.getAllRecords().contains(record))
-        choices.put(record.getTitle() + " - " + record.getArtistsText(), record);
+        candidates.add(record);
     }
-    if (choices.isEmpty())
+    if (candidates.isEmpty())
     {
       messageLabel.setText("Every record is already in this grouping.");
       return;
     }
 
-    ChoiceDialog<String> dialog = new ChoiceDialog<String>(choices.keySet().iterator().next(), choices.keySet());
+    TextField searchBox = new TextField();
+    searchBox.setPromptText("Search records...");
+
+    FilteredList<Record> filtered = new FilteredList<>(FXCollections.observableArrayList(candidates), record -> true);
+    searchBox.textProperty().addListener((obs, oldText, newText) ->
+    {
+      String text = newText == null ? "" : newText.trim().toLowerCase();
+      filtered.setPredicate(record -> text.isEmpty() || RecordList.matches(record, "All", text));
+    });
+
+    ListView<Record> list = new ListView<>(filtered);
+    list.setPrefHeight(260);
+    list.setCellFactory(view -> new ListCell<Record>()
+    {
+      @Override
+      protected void updateItem(Record record, boolean empty)
+      {
+        super.updateItem(record, empty);
+        setText(empty || record == null ? null : record.getTitle() + " - " + record.getArtistsText());
+      }
+    });
+    list.getSelectionModel().selectFirst();
+
+    VBox content = new VBox(10, searchBox, list);
+    content.setPrefWidth(400);
+
+    Dialog<Record> dialog = new Dialog<>();
     dialog.setTitle("Add record to grouping");
     dialog.setHeaderText(null);
-    dialog.setContentText("Record:");
-    dialog.showAndWait().ifPresent(choice ->
+    dialog.getDialogPane().setContent(content);
+    dialog.getDialogPane().getButtonTypes().addAll(ButtonType.OK, ButtonType.CANCEL);
+
+    Button okButton = (Button) dialog.getDialogPane().lookupButton(ButtonType.OK);
+    okButton.disableProperty().bind(list.getSelectionModel().selectedItemProperty().isNull());
+    dialog.setResultConverter(button ->
+        button == ButtonType.OK ? list.getSelectionModel().getSelectedItem() : null);
+
+    dialog.showAndWait().ifPresent(record ->
     {
       try
       {
-        modelManager.addRecordToGrouping(choices.get(choice), grouping);
+        modelManager.addRecordToGrouping(record, grouping);
         showRecords(grouping);
+        groupingTable.refresh();
       }
       catch (IllegalStateException e)
       {
@@ -139,6 +198,7 @@ public class GroupingListViewController implements ViewController
     }
     modelManager.removeRecordFromGrouping(record, grouping);
     showRecords(grouping);
+    groupingTable.refresh();
   }
 
   @FXML private void onBack()

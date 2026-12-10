@@ -2,6 +2,8 @@ package view;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.ListCell;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.ListView;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Alert;
@@ -32,6 +34,9 @@ public class TradesViewController {
 
     @FXML
     private DatePicker returnDatePicker;
+
+    @FXML
+    private TabPane tradesTabs;
 
     private ViewHandler viewHandler;
     private ModelManager modelManager;
@@ -113,6 +118,22 @@ public class TradesViewController {
 
         updateLists();
         returnDatePicker.setValue(null);
+    }
+
+    // Opens the edit form for the trade selected in the tab that is showing
+    @FXML
+    private void onEditTrade() {
+        Tab tab = tradesTabs.getSelectionModel().getSelectedItem();
+        @SuppressWarnings("unchecked")
+        ListView<Trade> list = (ListView<Trade>) tab.getContent();
+        Trade selectedTrade = list.getSelectionModel().getSelectedItem();
+
+        if (selectedTrade == null) {
+            showMessage("Please select a trade first.");
+            return;
+        }
+
+        viewHandler.openEditTradeView(selectedTrade);
     }
 
     private void showMessage(String message) {

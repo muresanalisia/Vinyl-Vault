@@ -50,11 +50,6 @@ public class Trade
     this.personEmail = person.getEmail();
   }
 
-  public String getRecordBarcode()
-  {
-    return recordBarcode;
-  }
-
   public String getPersonEmail()
   {
     return personEmail;
@@ -135,6 +130,26 @@ public class Trade
     this.returnDate = returnDate;
   }
 
+  // Changes who the trade is with, its dates and notes. A returned trade must still
+  // have its return date on or after the new start date.
+  void changeDetails(Person person, DateInterval dateInterval, String notes)
+  {
+    if (person == null || dateInterval == null)
+    {
+      throw new IllegalArgumentException("Person and dates are required.");
+    }
+    if (isReturned() && returnDate.isBefore(dateInterval.getStartDate()))
+    {
+      throw new IllegalArgumentException(
+          "Return date cannot be before the start date.");
+    }
+
+    this.person = person;
+    this.personEmail = person.getEmail();
+    this.dateInterval = dateInterval;
+    this.notes = notes;
+  }
+
   // Set when borrowing added the record to the collection
   void markAddedByBorrow()
   {
@@ -156,13 +171,6 @@ public class Trade
   {
     return !isReturned()
         && today.after(dateInterval.getDueDate());
-  }
-
-  // True when the record came back after the due date.
-  public boolean isReturnedLate()
-  {
-    return isReturned()
-        && returnDate.after(dateInterval.getDueDate());
   }
 
   public String toString()

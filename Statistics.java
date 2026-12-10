@@ -61,6 +61,63 @@ public class Statistics
     return mostLent;
   }
 
+  // The active record with the oldest release year. Records without a year are left out.
+  public Record getOldestRecord(RecordList records)
+  {
+    Record oldest = null;
+    if (records != null)
+    {
+      for (Record record : records.getActiveRecords())
+      {
+        if (record.getYear() != 0 && (oldest == null || record.getYear() < oldest.getYear()))
+          oldest = record;
+      }
+    }
+    return oldest;
+  }
+
+  // The active record with the newest release year. Records without a year are left out.
+  public Record getNewestRecord(RecordList records)
+  {
+    Record newest = null;
+    if (records != null)
+    {
+      for (Record record : records.getActiveRecords())
+      {
+        if (record.getYear() != 0 && (newest == null || record.getYear() > newest.getYear()))
+          newest = record;
+      }
+    }
+    return newest;
+  }
+
+  // Active records that have never been the record of a lent trade (borrowing does not count).
+  public ArrayList<Record> getNeverLentOut(RecordList records, TradeList trades)
+  {
+    ArrayList<Record> neverLent = new ArrayList<>();
+    if (records == null)
+      return neverLent;
+
+    for (Record record : records.getActiveRecords())
+    {
+      boolean wasLent = false;
+      if (trades != null)
+      {
+        for (Trade trade : trades.getAllTrades())
+        {
+          if (trade.isLent() && trade.getRecord().isSameVinyl(record))
+          {
+            wasLent = true;
+            break;
+          }
+        }
+      }
+      if (!wasLent)
+        neverLent.add(record);
+    }
+    return neverLent;
+  }
+
   // A record with two genres counts once for each genre.
   public ArrayList<StatResult> getMostCommonGenres(RecordList records)
   {
@@ -100,6 +157,27 @@ public class Statistics
         artists.addAll(active.get(i).getArtists());
     }
     return mostCommon(artists);
+  }
+
+  // The groupings with the most records. Several results if there is a tie. Empty groupings are left out.
+  public ArrayList<StatResult> getLargestGroupings(ArrayList<Grouping> groupings)
+  {
+    ArrayList<StatResult> largest = new ArrayList<>();
+    int maxSize = 0;
+    for (Grouping grouping : groupings)
+    {
+      if (grouping.size() > maxSize)
+        maxSize = grouping.size();
+    }
+    if (maxSize == 0)
+      return largest;
+
+    for (Grouping grouping : groupings)
+    {
+      if (grouping.size() == maxSize)
+        largest.add(new StatResult(grouping.getName(), maxSize));
+    }
+    return largest;
   }
 
   // Private helper that handles the counting and finding max occurrences

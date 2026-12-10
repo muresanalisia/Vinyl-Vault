@@ -25,15 +25,6 @@ public class PersonList {
     return persons.get(index);
   }
 
-  public Person getPersonByName(String name) {
-    for (Person person : persons) {
-      if (person.getName().equals(name)) {
-        return person;
-      }
-    }
-    return null;
-  }
-
   public Person find(Person person) {
     int index = persons.indexOf(person);
     if (index == -1 ){

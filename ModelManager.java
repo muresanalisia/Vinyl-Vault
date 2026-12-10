@@ -7,7 +7,6 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 
-
 public class ModelManager
 {
   private String fileName;
@@ -165,6 +164,43 @@ public class ModelManager
     save();
   }
 
+  // Deletes the record for good. It is also taken out of every grouping (active and archived).
+  // Past loans of it are kept as history. Not allowed while the record is on loan.
+  public void deleteRecordPermanently(Record record)
+  {
+    requireRecord(record);
+
+    if (vault.getAllRecords().findSameVinyl(record) == null)
+    {
+      throw new IllegalStateException("Record is not in the collection.");
+    }
+    if (getActiveTradeFor(record) != null)
+    {
+      throw new IllegalStateException("Return the record before deleting it.");
+    }
+
+    for (Grouping grouping : vault.getAllGroupings().getActiveGroupings())
+    {
+      removeMatchingRecord(grouping, record);
+    }
+    for (Grouping grouping : vault.getAllGroupings().getArchivedGroupings())
+    {
+      removeMatchingRecord(grouping, record);
+    }
+
+    vault.getAllRecords().removeRecord(vault.getAllRecords().findSameVinyl(record));
+    save();
+  }
+
+  private void removeMatchingRecord(Grouping grouping, Record record)
+  {
+    for (Record inGrouping : grouping.getAllRecords())
+    {
+      if (inGrouping.isSameVinyl(record))
+        grouping.removeRecord(inGrouping);
+    }
+  }
+
   // Archived records are hidden from the collection but kept. Not allowed while the record is on loan.
   public void archiveRecord(Record record)
   {
@@ -206,22 +242,6 @@ public class ModelManager
     return vault.getAllTrades().getActiveTradeForRecord(record);
   }
 
-  public String getRecordStatus(Record record)
-  {
-    requireRecord(record);
-
-    Trade trade = getActiveTradeFor(record);
-    if (trade == null)
-    {
-      return "In collection";
-    }
-    if (trade.isLent())
-    {
-      return "Lent out";
-    }
-    return "Borrowed";
-  }
-
   // model.Statistics
 
   public ArrayList<StatResult> getMostCommonGenres()
@@ -242,6 +262,26 @@ public class ModelManager
   public ArrayList<StatResult> getMostLentOutRecords()
   {
     return statistics.getMostLentOutRecords(vault.getAllTrades(), Date.today());
+  }
+
+  public ArrayList<StatResult> getLargestGroupings()
+  {
+    return statistics.getLargestGroupings(getGroupings());
+  }
+
+  public Record getOldestRecord()
+  {
+    return statistics.getOldestRecord(vault.getAllRecords());
+  }
+
+  public Record getNewestRecord()
+  {
+    return statistics.getNewestRecord(vault.getAllRecords());
+  }
+
+  public ArrayList<Record> getNeverLentOutRecords()
+  {
+    return statistics.getNeverLentOut(vault.getAllRecords(), vault.getAllTrades());
   }
 
   // model.Wishlist
@@ -314,16 +354,48 @@ public class ModelManager
     return vault.getAllTrades().getOverdueTrades(Date.today());
   }
 
+  // The dates can be in the past, but the start date must be before the due date.
+  private void checkDates(DateInterval interval)
+  {
+    if (interval == null)
+    {
+      throw new IllegalArgumentException("Dates are required.");
+    }
+    if (!interval.getStartDate().isBefore(interval.getDueDate()))
+    {
+      throw new IllegalArgumentException("The start date must be before the due date.");
+    }
+  }
+
+  // Changes the person, dates and notes of an existing trade. The record and the type stay the same.
+  public void editTrade(Trade trade, Person person, DateInterval interval, String notes)
+  {
+    if (trade == null)
+    {
+      throw new IllegalArgumentException("model.Trade is required.");
+    }
+    if (!vault.getAllTrades().getAllTrades().contains(trade))
+    {
+      throw new IllegalStateException("model.Trade is not in the system.");
+    }
+    requirePerson(person);
+    if (vault.getAllPersons().find(person) == null)
+    {
+      throw new IllegalStateException("model.Person is not in the system.");
+    }
+    checkDates(interval);
+
+    trade.changeDetails(person, interval, notes);
+    save();
+  }
+
   // Checks that are shared by lending and borrowing
   private void checkNewTrade(Record record, Person person, DateInterval interval)
   {
     requireRecord(record);
     requirePerson(person);
 
-    if (interval == null)
-    {
-      throw new IllegalArgumentException("Dates are required.");
-    }
+    checkDates(interval);
     if (vault.getAllPersons().find(person) == null)
     {
       throw new IllegalStateException("model.Person is not in the system.");
@@ -331,14 +403,6 @@ public class ModelManager
     if (record.isArchived())
     {
       throw new IllegalStateException("Archived records cannot be traded.");
-    }
-    if (interval.getStartDate().isBefore(Date.today()))
-    {
-      throw new IllegalArgumentException("Start date cannot be in the past.");
-    }
-    if (interval.getDueDate().isBefore(Date.today()))
-    {
-      throw new IllegalArgumentException("Due date cannot be in the past.");
     }
     if (getActiveTradeFor(record) != null)
     {
@@ -432,6 +496,11 @@ public class ModelManager
     return vault.getAllGroupings().getArchivedGroupings();
   }
 
+  public ArrayList<Grouping> searchGroupings(String text)
+  {
+    return vault.getAllGroupings().search(text, false);
+  }
+
   public ArrayList<Grouping> searchArchivedGroupings(String text)
   {
     return vault.getAllGroupings().search(text, true);
@@ -449,25 +518,6 @@ public class ModelManager
     }
 
     vault.getAllGroupings().addGrouping(new Grouping(name));
-    save();
-  }
-
-  public void renameGrouping(Grouping grouping, String newName)
-  {
-    requireGrouping(grouping);
-
-    if (newName == null || newName.trim().isEmpty())
-    {
-      throw new IllegalArgumentException("model.Grouping name is required.");
-    }
-
-    Grouping existing = vault.getAllGroupings().getGroupingByName(newName);
-    if (existing != null && existing != grouping)
-    {
-      throw new IllegalStateException("A grouping with this name already exists.");
-    }
-
-    grouping.setName(newName);
     save();
   }
 

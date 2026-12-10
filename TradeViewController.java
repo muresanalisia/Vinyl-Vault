@@ -2,7 +2,6 @@ package view;
 
 import java.time.LocalDate;
 
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;

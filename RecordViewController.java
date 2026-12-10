@@ -109,6 +109,28 @@ public class RecordViewController implements ViewController
     reset();
   }
 
+  // Deletes the record for good after the user confirms. It is also removed from all groupings.
+  @FXML private void onDelete()
+  {
+    Alert confirm = new Alert(Alert.AlertType.CONFIRMATION,
+        "Delete \"" + record.getTitle() + "\" permanently? This cannot be undone.",
+        ButtonType.YES, ButtonType.NO);
+    confirm.setHeaderText(null);
+    if (confirm.showAndWait().orElse(ButtonType.NO) != ButtonType.YES)
+      return;
+
+    try
+    {
+      modelManager.deleteRecordPermanently(record);
+    }
+    catch (IllegalStateException | IllegalArgumentException e)
+    {
+      showError(e.getMessage());
+      return;
+    }
+    viewHandler.openView("collection");
+  }
+
   // Lets you choose a grouping. If there are none yet, it asks for a name and creates one first.
   @FXML private void onAddToGrouping()
   {

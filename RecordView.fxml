@@ -35,5 +35,6 @@
         <Button fx:id="archiveButton" text="Archive" onAction="#onArchive"/>
         <Button text="Add to a grouping" onAction="#onAddToGrouping"/>
         <Button text="Lend or borrow" onAction="#onTrade"/>
+        <Button text="Delete permanently" onAction="#onDelete" style="-fx-text-fill: red;"/>
     </HBox>
 </VBox>

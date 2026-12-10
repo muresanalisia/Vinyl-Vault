@@ -6,6 +6,7 @@ import javafx.scene.layout.Region;
 import javafx.stage.Stage;
 import model.ModelManager;
 import model.Record;
+import model.Trade;
 
 import java.io.IOException;
 
@@ -25,7 +26,7 @@ public class ViewHandler
   private RecordListViewController recordListViewController;
   private GroupingListViewController groupingListViewController;
   private TradeViewController tradeViewController;
-
+  private EditTradeViewController editTradeViewController;
 
   public ViewHandler(Stage stage, ModelManager modelManager)
   {
@@ -49,6 +50,7 @@ public class ViewHandler
       loadViewRecordList();
       loadViewGroupingList();
       loadViewTrade();
+      loadViewEditTrade();
     }
     catch (IOException e)
     {
@@ -121,6 +123,14 @@ public class ViewHandler
   {
     addRecordViewController.startEdit(record);
     stage.setScene(addRecordViewController.getScene());
+    stage.show();
+  }
+
+  // Opens the edit form for one existing trade
+  public void openEditTradeView(Trade trade)
+  {
+    editTradeViewController.startEdit(trade);
+    stage.setScene(editTradeViewController.getScene());
     stage.show();
   }
 
@@ -210,6 +220,14 @@ public class ViewHandler
     Region root = loader.load();
     groupingListViewController = loader.getController();
     groupingListViewController.init(this, new Scene(root), modelManager);
+  }
+
+  private void loadViewEditTrade() throws IOException
+  {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/EditTradeView.fxml"));
+    Region root = loader.load();
+    editTradeViewController = loader.getController();
+    editTradeViewController.init(this, new Scene(root), modelManager);
   }
 
   private void loadViewTrade() throws IOException

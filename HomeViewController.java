@@ -46,11 +46,6 @@ public class HomeViewController implements ViewController
     viewHandler.openView("archive");
   }
 
-  @FXML private void onAddRecord()
-  {
-    viewHandler.openView("addRecord");
-  }
-
   @FXML private void onTrades()
   {
     viewHandler.openView("trades");

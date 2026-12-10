@@ -22,10 +22,6 @@ public class GroupingList {
     groupings.remove(grouping);
   }
 
-  public Grouping getGrouping(int index) {
-    return groupings.get(index);
-  }
-
   public Grouping getGroupingByName(String name) {
     for (Grouping grouping : groupings) {
       if (grouping.getName().equalsIgnoreCase(name)) {

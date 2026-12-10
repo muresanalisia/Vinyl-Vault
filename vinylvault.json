@@ -40,6 +40,16 @@
         "name": "Tobias Jensen",
         "email": "tobias@example.com",
         "phone": "+4520887766"
+      },
+      {
+        "name": "Emil Sorensen",
+        "email": "emil@example.com",
+        "phone": "+4520334455"
+      },
+      {
+        "name": "Ida Pedersen",
+        "email": "ida@example.com",
+        "phone": "+4530556677"
       }
     ]
   },
@@ -320,7 +330,7 @@
         "type": "Lent",
         "notes": "",
         "record": {
-          "title": "Sign o' the Times",
+          "title": "Sign o\u0027 the Times",
           "version": "Original",
           "barcode": "600000000021",
           "artists": [
@@ -386,14 +396,14 @@
             "year": 2026
           }
         },
-        "recordBarcode": "600000000000",
-        "personEmail": "sofie@example.com",
-        "addedByBorrow": false,
         "returnDate": {
           "day": 28,
           "month": 9,
           "year": 2026
-        }
+        },
+        "recordBarcode": "600000000000",
+        "personEmail": "sofie@example.com",
+        "addedByBorrow": false
       },
       {
         "type": "Lent",
@@ -428,14 +438,377 @@
             "year": 2026
           }
         },
-        "recordBarcode": "600000000056",
-        "personEmail": "tobias@example.com",
-        "addedByBorrow": false,
         "returnDate": {
           "day": 20,
           "month": 9,
           "year": 2026
-        }
+        },
+        "recordBarcode": "600000000056",
+        "personEmail": "tobias@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Lent",
+        "notes": "Back on time",
+        "record": {
+          "title": "Blue",
+          "version": "Original",
+          "barcode": "075992737825",
+          "artists": [
+            "Joni Mitchell"
+          ],
+          "genres": [
+            "Folk"
+          ],
+          "year": 1971,
+          "archived": true
+        },
+        "person": {
+          "name": "Emil Sorensen",
+          "email": "emil@example.com",
+          "phone": "+4520334455"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 10,
+            "month": 8,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 24,
+            "month": 8,
+            "year": 2026
+          }
+        },
+        "returnDate": {
+          "day": 21,
+          "month": 8,
+          "year": 2026
+        },
+        "recordBarcode": "075992737825",
+        "personEmail": "emil@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Lent",
+        "notes": "Late return",
+        "record": {
+          "title": "Brothers in Arms",
+          "version": "Mono",
+          "barcode": "600000000047",
+          "artists": [
+            "Dire Straits"
+          ],
+          "genres": [
+            "Rock"
+          ],
+          "year": 1985,
+          "archived": true
+        },
+        "person": {
+          "name": "Ida Pedersen",
+          "email": "ida@example.com",
+          "phone": "+4530556677"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 1,
+            "month": 10,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 15,
+            "month": 10,
+            "year": 2026
+          }
+        },
+        "returnDate": {
+          "day": 3,
+          "month": 11,
+          "year": 2026
+        },
+        "recordBarcode": "600000000047",
+        "personEmail": "ida@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Lent",
+        "notes": "Late return",
+        "record": {
+          "title": "Who\u0027s Next",
+          "version": "Deluxe",
+          "barcode": "600000000006",
+          "artists": [
+            "The Who"
+          ],
+          "genres": [
+            "Rock"
+          ],
+          "year": 1971,
+          "archived": false
+        },
+        "person": {
+          "name": "Mads Nielsen",
+          "email": "mads@example.com",
+          "phone": "+4521334455"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 12,
+            "month": 6,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 26,
+            "month": 6,
+            "year": 2026
+          }
+        },
+        "returnDate": {
+          "day": 30,
+          "month": 6,
+          "year": 2026
+        },
+        "recordBarcode": "600000000006",
+        "personEmail": "mads@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Lent",
+        "notes": "",
+        "record": {
+          "title": "Electric Ladyland",
+          "version": "Original",
+          "barcode": "600000000007",
+          "artists": [
+            "Jimi Hendrix"
+          ],
+          "genres": [
+            "Rock"
+          ],
+          "year": 1968,
+          "archived": false
+        },
+        "person": {
+          "name": "Maja Kristensen",
+          "email": "maja@example.com",
+          "phone": "+4553221100"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 2,
+            "month": 7,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 16,
+            "month": 7,
+            "year": 2026
+          }
+        },
+        "returnDate": {
+          "day": 15,
+          "month": 7,
+          "year": 2026
+        },
+        "recordBarcode": "600000000007",
+        "personEmail": "maja@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Borrowed",
+        "notes": "Borrowed for the weekend",
+        "record": {
+          "title": "Blue Train",
+          "version": "Deluxe",
+          "barcode": "600000000083",
+          "artists": [
+            "John Coltrane"
+          ],
+          "genres": [
+            "Jazz"
+          ],
+          "year": 1958,
+          "archived": false
+        },
+        "person": {
+          "name": "Ida Pedersen",
+          "email": "ida@example.com",
+          "phone": "+4530556677"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 28,
+            "month": 11,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 12,
+            "month": 12,
+            "year": 2026
+          }
+        },
+        "returnDate": {
+          "day": 9,
+          "month": 12,
+          "year": 2026
+        },
+        "recordBarcode": "600000000083",
+        "personEmail": "ida@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Borrowed",
+        "notes": "",
+        "record": {
+          "title": "Innervisions",
+          "version": "Original",
+          "barcode": "",
+          "artists": [
+            "Stevie Wonder"
+          ],
+          "genres": [
+            "Soul"
+          ],
+          "year": 1973,
+          "archived": false
+        },
+        "person": {
+          "name": "Emil Sorensen",
+          "email": "emil@example.com",
+          "phone": "+4520334455"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 20,
+            "month": 9,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 4,
+            "month": 10,
+            "year": 2026
+          }
+        },
+        "returnDate": {
+          "day": 2,
+          "month": 10,
+          "year": 2026
+        },
+        "recordBarcode": "",
+        "personEmail": "emil@example.com",
+        "addedByBorrow": true
+      },
+      {
+        "type": "Lent",
+        "notes": "Reminder sent",
+        "record": {
+          "title": "Court and Spark",
+          "version": "Stereo",
+          "barcode": "600000000009",
+          "artists": [
+            "Joni Mitchell"
+          ],
+          "genres": [
+            "Folk"
+          ],
+          "year": 1974,
+          "archived": false
+        },
+        "person": {
+          "name": "Emil Sorensen",
+          "email": "emil@example.com",
+          "phone": "+4520334455"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 15,
+            "month": 11,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 29,
+            "month": 11,
+            "year": 2026
+          }
+        },
+        "recordBarcode": "600000000009",
+        "personEmail": "emil@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Lent",
+        "notes": "",
+        "record": {
+          "title": "Hounds of Love",
+          "version": "Reissue",
+          "barcode": "600000000025",
+          "artists": [
+            "Kate Bush"
+          ],
+          "genres": [
+            "Pop"
+          ],
+          "year": 1985,
+          "archived": false
+        },
+        "person": {
+          "name": "Ida Pedersen",
+          "email": "ida@example.com",
+          "phone": "+4530556677"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 5,
+            "month": 12,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 19,
+            "month": 12,
+            "year": 2026
+          }
+        },
+        "recordBarcode": "600000000025",
+        "personEmail": "ida@example.com",
+        "addedByBorrow": false
+      },
+      {
+        "type": "Borrowed",
+        "notes": "Kept for a while",
+        "record": {
+          "title": "Dummy",
+          "version": "",
+          "barcode": "",
+          "artists": [
+            "Portishead"
+          ],
+          "genres": [
+            "Trip hop"
+          ],
+          "year": 1994,
+          "archived": false
+        },
+        "person": {
+          "name": "Ida Pedersen",
+          "email": "ida@example.com",
+          "phone": "+4530556677"
+        },
+        "dateInterval": {
+          "startDate": {
+            "day": 3,
+            "month": 12,
+            "year": 2026
+          },
+          "dueDate": {
+            "day": 17,
+            "month": 12,
+            "year": 2026
+          }
+        },
+        "recordBarcode": "",
+        "personEmail": "ida@example.com",
+        "addedByBorrow": true
       }
     ]
   },
@@ -506,7 +879,7 @@
           "Folk"
         ],
         "year": 1971,
-        "archived": false
+        "archived": true
       },
       {
         "title": "The Dark Side of the Moon",
@@ -548,7 +921,7 @@
         "archived": false
       },
       {
-        "title": "Sgt. Pepper's Lonely Hearts Club Band",
+        "title": "Sgt. Pepper\u0027s Lonely Hearts Club Band",
         "version": "Standard",
         "barcode": "600000000003",
         "artists": [
@@ -587,7 +960,7 @@
         "archived": false
       },
       {
-        "title": "Who's Next",
+        "title": "Who\u0027s Next",
         "version": "Deluxe",
         "barcode": "600000000006",
         "artists": [
@@ -656,7 +1029,7 @@
         "version": "Reissue",
         "barcode": "600000000011",
         "artists": [
-          "Simon & Garfunkel"
+          "Simon \u0026 Garfunkel"
         ],
         "genres": [
           "Folk"
@@ -691,7 +1064,7 @@
         "archived": false
       },
       {
-        "title": "Let's Get It On",
+        "title": "Let\u0027s Get It On",
         "version": "Original",
         "barcode": "600000000014",
         "artists": [
@@ -743,7 +1116,7 @@
         "archived": false
       },
       {
-        "title": "There's a Riot Goin' On",
+        "title": "There\u0027s a Riot Goin\u0027 On",
         "version": "Reissue",
         "barcode": "600000000018",
         "artists": [
@@ -769,11 +1142,11 @@
         "archived": false
       },
       {
-        "title": "That's the Way of the World",
+        "title": "That\u0027s the Way of the World",
         "version": "Deluxe",
         "barcode": "600000000020",
         "artists": [
-          "Earth, Wind & Fire"
+          "Earth, Wind \u0026 Fire"
         ],
         "genres": [
           "Funk"
@@ -782,7 +1155,7 @@
         "archived": false
       },
       {
-        "title": "Sign o' the Times",
+        "title": "Sign o\u0027 the Times",
         "version": "Original",
         "barcode": "600000000021",
         "artists": [
@@ -964,7 +1337,7 @@
         "archived": false
       },
       {
-        "title": "The Velvet Underground & Nico",
+        "title": "The Velvet Underground \u0026 Nico",
         "version": "Original",
         "barcode": "600000000035",
         "artists": [
@@ -1029,7 +1402,7 @@
         "archived": false
       },
       {
-        "title": "Cosmo's Factory",
+        "title": "Cosmo\u0027s Factory",
         "version": "Mono",
         "barcode": "600000000040",
         "artists": [
@@ -1130,7 +1503,7 @@
           "Rock"
         ],
         "year": 1985,
-        "archived": false
+        "archived": true
       },
       {
         "title": "Selling England by the Pound",
@@ -1176,7 +1549,7 @@
         "version": "Stereo",
         "barcode": "600000000051",
         "artists": [
-          "Emerson, Lake & Palmer"
+          "Emerson, Lake \u0026 Palmer"
         ],
         "genres": [
           "Prog rock"
@@ -1393,7 +1766,7 @@
         "archived": false
       },
       {
-        "title": "Power, Corruption & Lies",
+        "title": "Power, Corruption \u0026 Lies",
         "version": "Mono",
         "barcode": "600000000068",
         "artists": [
@@ -1445,7 +1818,7 @@
         "archived": false
       },
       {
-        "title": "(What's the Story) Morning Glory?",
+        "title": "(What\u0027s the Story) Morning Glory?",
         "version": "Stereo",
         "barcode": "600000000072",
         "artists": [
@@ -1455,7 +1828,7 @@
           "Britpop"
         ],
         "year": 1995,
-        "archived": false
+        "archived": true
       },
       {
         "title": "Parklife",
@@ -1471,7 +1844,7 @@
         "archived": false
       },
       {
-        "title": "Whatever People Say I Am, That's What I'm Not",
+        "title": "Whatever People Say I Am, That\u0027s What I\u0027m Not",
         "version": "Reissue",
         "barcode": "600000000074",
         "artists": [
@@ -1494,19 +1867,6 @@
           "Soul"
         ],
         "year": 2006,
-        "archived": false
-      },
-      {
-        "title": "19",
-        "version": "Deluxe",
-        "barcode": "600000000076",
-        "artists": [
-          "Adele"
-        ],
-        "genres": [
-          "Soul"
-        ],
-        "year": 2008,
         "archived": false
       },
       {
@@ -1624,7 +1984,7 @@
           "Jazz"
         ],
         "year": 1959,
-        "archived": false
+        "archived": true
       },
       {
         "title": "Head Hunters",
@@ -1666,7 +2026,7 @@
         "archived": false
       },
       {
-        "title": "Blue Light 'til Dawn",
+        "title": "Blue Light \u0027til Dawn",
         "version": "Mono",
         "barcode": "600000000089",
         "artists": [
@@ -1696,7 +2056,7 @@
         "version": "Original",
         "barcode": "600000000091",
         "artists": [
-          "D'Angelo"
+          "D\u0027Angelo"
         ],
         "genres": [
           "Neo soul"
@@ -1728,7 +2088,7 @@
           "Folk"
         ],
         "year": 2008,
-        "archived": true
+        "archived": false
       },
       {
         "title": "For Emma, Forever Ago",
@@ -1742,6 +2102,19 @@
         ],
         "year": 2007,
         "archived": true
+      },
+      {
+        "title": "Dummy",
+        "version": "",
+        "barcode": "",
+        "artists": [
+          "Portishead"
+        ],
+        "genres": [
+          "Trip hop"
+        ],
+        "year": 1994,
+        "archived": false
       }
     ]
   },
@@ -2008,6 +2381,19 @@
             ],
             "year": 1959,
             "archived": false
+          },
+          {
+            "title": "(What\u0027s the Story) Morning Glory?",
+            "version": "Stereo",
+            "barcode": "600000000072",
+            "artists": [
+              "Oasis"
+            ],
+            "genres": [
+              "Britpop"
+            ],
+            "year": 1995,
+            "archived": true
           }
         ]
       },
@@ -2133,7 +2519,7 @@
             "archived": false
           },
           {
-            "title": "Who's Next",
+            "title": "Who\u0027s Next",
             "version": "Deluxe",
             "barcode": "600000000006",
             "artists": [
@@ -2144,6 +2530,83 @@
             ],
             "year": 1971,
             "archived": false
+          }
+        ]
+      },
+      {
+        "name": "Summer 2026",
+        "archived": true,
+        "records": [
+          {
+            "title": "Blue",
+            "version": "Original",
+            "barcode": "075992737825",
+            "artists": [
+              "Joni Mitchell"
+            ],
+            "genres": [
+              "Folk"
+            ],
+            "year": 1971,
+            "archived": true
+          },
+          {
+            "title": "Hounds of Love",
+            "version": "Reissue",
+            "barcode": "600000000025",
+            "artists": [
+              "Kate Bush"
+            ],
+            "genres": [
+              "Pop"
+            ],
+            "year": 1985,
+            "archived": false
+          },
+          {
+            "title": "Court and Spark",
+            "version": "Stereo",
+            "barcode": "600000000009",
+            "artists": [
+              "Joni Mitchell"
+            ],
+            "genres": [
+              "Folk"
+            ],
+            "year": 1974,
+            "archived": false
+          }
+        ]
+      },
+      {
+        "name": "Sold 2025",
+        "archived": true,
+        "records": [
+          {
+            "title": "Mingus Ah Um",
+            "version": "Remaster",
+            "barcode": "600000000085",
+            "artists": [
+              "Charles Mingus"
+            ],
+            "genres": [
+              "Jazz"
+            ],
+            "year": 1959,
+            "archived": true
+          },
+          {
+            "title": "Brothers in Arms",
+            "version": "Mono",
+            "barcode": "600000000047",
+            "artists": [
+              "Dire Straits"
+            ],
+            "genres": [
+              "Rock"
+            ],
+            "year": 1985,
+            "archived": true
           }
         ]
       }
