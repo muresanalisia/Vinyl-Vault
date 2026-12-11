@@ -1,5 +1,5 @@
 function loadData() {
-    return fetch("vinylvault.json")
+    return fetch("../utils/vinylvault.json")
         .then(response => {
             if (!response.ok) {
                 throw new Error("Could not load vinylvault.json");
