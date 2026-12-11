@@ -1,3 +1,5 @@
+package model;
+
 import java.util.ArrayList;
 
 public class Statistics
@@ -6,7 +8,7 @@ public class Statistics
   // within the last year). Several results if there is a tie.
   public ArrayList<StatResult> getMostLentOutRecords(TradeList trades, Date today)
   {
-    ArrayList<Record> records = new ArrayList<>();
+    ArrayList<model.Record> records = new ArrayList<>();
     ArrayList<Integer> counts = new ArrayList<>();
 
     if (trades == null || today == null)
@@ -22,7 +24,7 @@ public class Statistics
       if (trade.getDateInterval().getStartDate().isBefore(oneYearAgo))
         continue;
 
-      Record record = trade.getRecord();
+      model.Record record = trade.getRecord();
       int index = records.indexOf(record);
       if (index != -1)
         counts.set(index, counts.get(index) + 1);
@@ -45,7 +47,7 @@ public class Statistics
     {
       if (counts.get(i) == maxCount && maxCount > 0)
       {
-        Record record = records.get(i);
+        model.Record record = records.get(i);
 
         String name = record.getTitle() + " (" + record.getArtistsText();
         if (record.getYear() != 0)
@@ -59,24 +61,83 @@ public class Statistics
     return mostLent;
   }
 
+  // The active record with the oldest release year. Records without a year are left out.
+  public Record getOldestRecord(RecordList records)
+  {
+    Record oldest = null;
+    if (records != null)
+    {
+      for (Record record : records.getActiveRecords())
+      {
+        if (record.getYear() != 0 && (oldest == null || record.getYear() < oldest.getYear()))
+          oldest = record;
+      }
+    }
+    return oldest;
+  }
+
+  // The active record with the newest release year. Records without a year are left out.
+  public Record getNewestRecord(RecordList records)
+  {
+    Record newest = null;
+    if (records != null)
+    {
+      for (Record record : records.getActiveRecords())
+      {
+        if (record.getYear() != 0 && (newest == null || record.getYear() > newest.getYear()))
+          newest = record;
+      }
+    }
+    return newest;
+  }
+
+  // Active records that have never been the record of a lent trade (borrowing does not count).
+  public ArrayList<Record> getNeverLentOut(RecordList records, TradeList trades)
+  {
+    ArrayList<Record> neverLent = new ArrayList<>();
+    if (records == null)
+      return neverLent;
+
+    for (Record record : records.getActiveRecords())
+    {
+      boolean wasLent = false;
+      if (trades != null)
+      {
+        for (Trade trade : trades.getAllTrades())
+        {
+          if (trade.isLent() && trade.getRecord().isSameVinyl(record))
+          {
+            wasLent = true;
+            break;
+          }
+        }
+      }
+      if (!wasLent)
+        neverLent.add(record);
+    }
+    return neverLent;
+  }
+
+  // A record with two genres counts once for each genre.
   public ArrayList<StatResult> getMostCommonGenres(RecordList records)
   {
     ArrayList<String> genres = new ArrayList<>();
     if (records != null)
     {
-      ArrayList<Record> active = records.getActiveRecords();
+      ArrayList<model.Record> active = records.getActiveRecords();
       for (int i = 0; i < active.size(); i++)
         genres.addAll(active.get(i).getGenres());
     }
     return mostCommon(genres);
   }
 
+  // Records without a year are left out.
   public ArrayList<StatResult> getMostCommonDecades(RecordList records)
   {
     ArrayList<String> decades = new ArrayList<>();
     if (records != null)
     {
-      ArrayList<Record> active = records.getActiveRecords();
+      ArrayList<model.Record> active = records.getActiveRecords();
       for (int i = 0; i < active.size(); i++)
       {
         if (active.get(i).getYear() != 0)
@@ -96,6 +157,27 @@ public class Statistics
         artists.addAll(active.get(i).getArtists());
     }
     return mostCommon(artists);
+  }
+
+  // The groupings with the most records. Several results if there is a tie. Empty groupings are left out.
+  public ArrayList<StatResult> getLargestGroupings(ArrayList<Grouping> groupings)
+  {
+    ArrayList<StatResult> largest = new ArrayList<>();
+    int maxSize = 0;
+    for (Grouping grouping : groupings)
+    {
+      if (grouping.size() > maxSize)
+        maxSize = grouping.size();
+    }
+    if (maxSize == 0)
+      return largest;
+
+    for (Grouping grouping : groupings)
+    {
+      if (grouping.size() == maxSize)
+        largest.add(new StatResult(grouping.getName(), maxSize));
+    }
+    return largest;
   }
 
   // Private helper that handles the counting and finding max occurrences

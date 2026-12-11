@@ -6,8 +6,8 @@
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="20" alignment="TOP_CENTER" xmlns="http://javafx.com/javafx/17"
-      xmlns:fx="http://javafx.com/fxml/1" fx:controller="HomeViewController">
+<VBox spacing="20" alignment="TOP_CENTER" xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.HomeViewController">
     <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
 
     <Label text="Vinyl Vault" style="-fx-font-size: 32px; -fx-font-weight: bold;"/>
@@ -24,6 +24,6 @@
         <Button text="My collection" prefWidth="160" onAction="#onCollection"/>
         <Button text="Wishlist" prefWidth="160" onAction="#onWishlist"/>
         <Button text="Archive" prefWidth="160" onAction="#onArchive"/>
-        <Button text="Add record" prefWidth="160" onAction="#onAddRecord"/>
+        <Button text="Trades" prefWidth="160" onAction="#onTrades"/>
     </FlowPane>
 </VBox>

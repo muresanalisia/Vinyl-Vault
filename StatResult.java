@@ -1,3 +1,5 @@
+package model;
+
 // One line of a statistic: a name and how many there are (e.g. "Pop" and 86)
 public class StatResult
 {

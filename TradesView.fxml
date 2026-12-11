@@ -6,13 +6,15 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox spacing="15"
-      xmlns="http://javafx.com/javafx/17"
+      xmlns="http://javafx.com/javafx/26"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="TradesViewController">
+      fx:controller="view.TradesViewController">
 
       <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>
       </padding>
+
+    <Button text="Back" onAction="#onBack"/>
 
     <!-- Page heading -->
     <VBox spacing="5">
@@ -23,8 +25,8 @@
                style="-fx-text-fill: gray;"/>
     </VBox>
 
-      <!-- Trade categories -->
-    <TabPane VBox.vgrow="ALWAYS">
+      <!-- model.Trade categories -->
+    <TabPane fx:id="tradesTabs" VBox.vgrow="ALWAYS">
 
       <Tab text="All Trades" closable="false">
             <ListView fx:id="allTradesList"/>
@@ -48,6 +50,8 @@
 
     </TabPane>
 
+    <Button text="Edit selected trade" onAction="#onEditTrade"/>
+
 <!-- Register return section -->
     <VBox spacing="10"
           style="-fx-background-color: #eeeeee;
@@ -66,7 +70,7 @@
                         promptText="Return date"
                         HBox.hgrow="ALWAYS"/>
 
-            <Button text="Return Selected Record"
+            <Button text="Return selected record"
                     onAction="#returnRecord"
                     style="-fx-font-weight: bold;"/>
 </HBox>

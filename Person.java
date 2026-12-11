@@ -1,3 +1,5 @@
+package model;
+
 public class Person
 {
   private String name, email, phone;
@@ -48,19 +50,9 @@ public class Person
     return email;
   }
 
-  public void setEmail(String email)
-  {
-    this.email = checkEmail(email);
-  }
-
   public String getPhone()
   {
     return phone;
-  }
-
-  public void setPhone(String phone)
-  {
-    this.phone = checkPhone(phone);
   }
 
   public boolean equals(Object obj)

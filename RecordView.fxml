@@ -6,13 +6,13 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="12" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="RecordViewController">
+<VBox spacing="12" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="view.RecordViewController">
     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
 
+    <Button text="Back" onAction="#onBack"/>
+
     <HBox spacing="20">
-        <Label fx:id="coverPlaceholder" prefWidth="160" prefHeight="160" alignment="CENTER"
-               style="-fx-border-color: gray; -fx-background-color: #eeeeee;"/>
         <VBox spacing="6">
             <Label fx:id="titleLabel" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
             <Label fx:id="artistLabel"/>
@@ -34,6 +34,7 @@
         <Button text="Edit" onAction="#onEdit"/>
         <Button fx:id="archiveButton" text="Archive" onAction="#onArchive"/>
         <Button text="Add to a grouping" onAction="#onAddToGrouping"/>
-        <Button text="Trade this record" onAction="#onTrade"/>
+        <Button text="Lend or borrow" onAction="#onTrade"/>
+        <Button text="Delete permanently" onAction="#onDelete" style="-fx-text-fill: red;"/>
     </HBox>
 </VBox>

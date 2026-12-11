@@ -1,9 +1,11 @@
+package model;
+
 import java.util.ArrayList;
 
 public class Grouping {
   private String name;
   private boolean archived;
-  private ArrayList<Record> records;
+  private ArrayList<model.Record> records;
   
   public Grouping() {
     this.records = new ArrayList<>();
@@ -30,7 +32,7 @@ public class Grouping {
     this.name = checkName(name);
   }
 
-  public void addRecord(Record record) {
+  public void addRecord(model.Record record) {
     if (record == null)
       throw new IllegalArgumentException("Record is missing");
     if (!records.contains(record)) {
@@ -42,7 +44,7 @@ public class Grouping {
     records.remove(record);
   }
 
-  public ArrayList<Record> getAllRecords() {
+  public ArrayList<model.Record> getAllRecords() {
     return new ArrayList<>(records);
   }
 

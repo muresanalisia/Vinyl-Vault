@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="view.RecordListViewController">
+  <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+  <HBox spacing="10">
+    <Button text="Back" onAction="#onBack"/>
+    <Label text="My collection" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+  </HBox>
+  <HBox spacing="10">
+    <ComboBox fx:id="fieldBox"/>
+    <TextField fx:id="searchField" promptText="Search records..." HBox.hgrow="ALWAYS" onAction="#onSearch"/>
+    <CheckBox fx:id="includeArchiveBox" text="Include archive" onAction="#onSearch"/>
+    <Button text="Search" onAction="#onSearch"/>
+  </HBox>
+  <Label fx:id="messageLabel" style="-fx-text-fill: red;"/>
+
+  <TableView fx:id="recordTable" prefHeight="400">
+    <columns>
+      <TableColumn fx:id="titleColumn" text="Title" prefWidth="200"/>
+      <TableColumn fx:id="artistColumn" text="Artist(s)" prefWidth="180"/>
+      <TableColumn fx:id="yearColumn" text="Year" prefWidth="70"/>
+      <TableColumn fx:id="versionColumn" text="Version" prefWidth="120"/>
+      <TableColumn fx:id="barcodeColumn" text="Barcode" prefWidth="140"/>
+    </columns>
+  </TableView>
+  <Button text="Open selected record" onAction="#onOpen"/>
+</VBox>

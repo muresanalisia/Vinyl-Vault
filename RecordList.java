@@ -1,39 +1,41 @@
+package model;
+
 import java.util.ArrayList;
 
 public class RecordList
 {
-  private ArrayList<Record> recordList;
+  private ArrayList<model.Record> recordList;
   public RecordList()
   {
     this.recordList = new ArrayList<>();
   }
 
-  public void addRecord(Record record)
+  public void addRecord(model.Record record)
   {
     if (record == null)
       throw new IllegalArgumentException("Record is missing");
     recordList.add(record);
   }
 
-  public void removeRecord(Record record)
+  public void removeRecord(model.Record record)
   {
     recordList.remove(record);
   }
 
-  public Record getRecord(int index)
+  public model.Record getRecord(int index)
   {
     return recordList.get(index);
   }
 
-  public ArrayList<Record> getAllRecords()
+  public ArrayList<model.Record> getAllRecords()
   {
     return recordList;
   }
 
-  public ArrayList<Record> getActiveRecords()
+  public ArrayList<model.Record> getActiveRecords()
   {
-    ArrayList<Record> activeRecords = new ArrayList<>();
-    for (Record record : recordList)
+    ArrayList<model.Record> activeRecords = new ArrayList<>();
+    for (model.Record record : recordList)
     {
       if (!record.isArchived())
         activeRecords.add(record);
@@ -41,10 +43,10 @@ public class RecordList
     return activeRecords;
   }
 
-  public ArrayList<Record> getArchivedRecords()
+  public ArrayList<model.Record> getArchivedRecords()
   {
-    ArrayList<Record> archivedRecords = new ArrayList<>();
-    for (Record record : recordList)
+    ArrayList<model.Record> archivedRecords = new ArrayList<>();
+    for (model.Record record : recordList)
     {
       if (record.isArchived())
         archivedRecords.add(record);
@@ -52,9 +54,10 @@ public class RecordList
     return archivedRecords;
   }
 
-  public Record findSameVinyl(Record other)
+  // Finds the record that is the same vinyl as the one given, or null if there is none.
+  public model.Record findSameVinyl(model.Record other)
   {
-    for (Record record : recordList)
+    for (model.Record record : recordList)
     {
       if (record.isSameVinyl(other))
         return record;
@@ -70,7 +73,7 @@ public class RecordList
   public String toString()
   {
     String s = "";
-    for(Record record : recordList)
+    for(model.Record record : recordList)
     {
       s += record.toString() + '\n';
     }
@@ -78,12 +81,12 @@ public class RecordList
   }
 
   // Partial search that ignores upper/lower case. An empty text matches every record.
-  public ArrayList<Record> search(String field, String text, boolean includeArchived)
+  public ArrayList<model.Record> search(String field, String text, boolean includeArchived)
   {
-    ArrayList<Record> results = new ArrayList<>();
+    ArrayList<model.Record> results = new ArrayList<>();
     String searchText = text == null ? "" : text.toLowerCase().trim();
 
-    for(Record record : recordList)
+    for(model.Record record : recordList)
     {
       if((includeArchived || !record.isArchived()) && matches(record, field, searchText))
         results.add(record);
@@ -92,9 +95,9 @@ public class RecordList
   }
 
   // Same search, but only in the archived records (used by the archive page)
-  public ArrayList<Record> searchArchived(String field, String text)
+  public ArrayList<model.Record> searchArchived(String field, String text)
   {
-    ArrayList<Record> results = new ArrayList<>();
+    ArrayList<model.Record> results = new ArrayList<>();
     String searchText = text == null ? "" : text.toLowerCase().trim();
 
     for(Record record : recordList)
@@ -105,8 +108,8 @@ public class RecordList
     return results;
   }
 
-  // Also used by Wishlist.search
-  public static boolean matches(Record record, String field, String searchText)
+  // Also used by wishlist.search
+  public static boolean matches(model.Record record, String field, String searchText)
   {
     String toSearch;
 

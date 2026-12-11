@@ -1,3 +1,5 @@
+package model;
+
 import java.util.ArrayList;
 
 public class GroupingList {
@@ -7,20 +9,17 @@ public class GroupingList {
     this.groupings = new ArrayList<>();
   }
 
+  // Names must be unique, ignoring capitals.
   public void addGrouping(Grouping grouping) {
     if (grouping == null)
       throw new IllegalArgumentException("Grouping is missing");
     if (getGroupingByName(grouping.getName()) != null)
-      throw new IllegalArgumentException("A grouping called \"" + grouping.getName() + "\" already exists");
+      throw new IllegalArgumentException("A grouping called " + grouping.getName() + " already exists");
     groupings.add(grouping);
   }
 
   public void removeGrouping(Grouping grouping) {
     groupings.remove(grouping);
-  }
-
-  public Grouping getGrouping(int index) {
-    return groupings.get(index);
   }
 
   public Grouping getGroupingByName(String name) {

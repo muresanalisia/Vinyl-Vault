@@ -1,8 +1,10 @@
+package model;
+
 public class Trade
 {
   private String type;
   private String notes;
-  private Record record;
+  private model.Record record;
   private Person person;
   private DateInterval dateInterval;
   private Date returnDate;
@@ -10,6 +12,8 @@ public class Trade
   private String personEmail;
   private boolean addedByBorrow = false;
 
+  // Creates a loan or a borrowing. The barcode and email are stored too, so the trade can be linked
+  // back to its record and person after the file is loaded.
   public Trade(String type, Record record, Person person,
       DateInterval dateInterval, String notes)
   {
@@ -46,17 +50,13 @@ public class Trade
     this.personEmail = person.getEmail();
   }
 
-  public String getRecordBarcode()
-  {
-    return recordBarcode;
-  }
-
   public String getPersonEmail()
   {
     return personEmail;
   }
 
-  void relink(Record record, Person person)
+  // After loading from the file, points this trade at the real record and person in the vault.
+  void relink(model.Record record, Person person)
   {
     if (record == null || person == null)
     {
@@ -71,7 +71,7 @@ public class Trade
     return type;
   }
 
-  public Record getRecord()
+  public model.Record getRecord()
   {
     return record;
   }
@@ -106,6 +106,7 @@ public class Trade
     return type != null && type.equalsIgnoreCase("Borrowed");
   }
 
+  // Stores the return date. It cannot be earlier than the start of the loan.
   public void returnRecord(Date returnDate)
   {
     if (isReturned())
@@ -129,6 +130,26 @@ public class Trade
     this.returnDate = returnDate;
   }
 
+  // Changes who the trade is with, its dates and notes. A returned trade must still
+  // have its return date on or after the new start date.
+  void changeDetails(Person person, DateInterval dateInterval, String notes)
+  {
+    if (person == null || dateInterval == null)
+    {
+      throw new IllegalArgumentException("Person and dates are required.");
+    }
+    if (isReturned() && returnDate.isBefore(dateInterval.getStartDate()))
+    {
+      throw new IllegalArgumentException(
+          "Return date cannot be before the start date.");
+    }
+
+    this.person = person;
+    this.personEmail = person.getEmail();
+    this.dateInterval = dateInterval;
+    this.notes = notes;
+  }
+
   // Set when borrowing added the record to the collection
   void markAddedByBorrow()
   {
@@ -145,24 +166,19 @@ public class Trade
     return returnDate != null;
   }
 
+  // True when the record is still out and today is later than the due date.
   public boolean isOverdue(Date today)
   {
     return !isReturned()
         && today.after(dateInterval.getDueDate());
   }
 
-  public boolean isReturnedLate()
-  {
-    return isReturned()
-        && returnDate.after(dateInterval.getDueDate());
-  }
-
   public String toString()
   {
     return "Type: " + type
-        + " | Record: " + record
-        + " | Person: " + person
-        + " | Date interval: " + dateInterval
+        + " | model.Record: " + record
+        + " | model.Person: " + person
+        + " | model.Date interval: " + dateInterval
         + " | Notes: " + notes
         + " | Return date: " + returnDate;
   }

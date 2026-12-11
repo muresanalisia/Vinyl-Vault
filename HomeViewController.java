@@ -1,29 +1,29 @@
+package view;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.layout.Region;
+import javafx.scene.Scene;
+import model.ModelManager;
 
 public class HomeViewController implements ViewController
 {
-  private Region root;
+  private Scene scene;
   private ViewHandler viewHandler;
   private ModelManager modelManager;
 
   @FXML private Label recordCountLabel;
   @FXML private Label overdueLabel;
 
-  public void init(ViewHandler viewHandler, ModelManager modelManager, Region root)
+  public void init(ViewHandler viewHandler, Scene scene, ModelManager modelManager)
   {
     this.viewHandler = viewHandler;
     this.modelManager = modelManager;
-    this.root = root;
+    this.scene = scene;
     reset();
   }
 
   public void reset()
   {
-    if (recordCountLabel == null)
-      return;
-
     int records = modelManager.getActiveRecords().size();
     recordCountLabel.setText(records == 0 ? "No records yet" : records + " records in your collection");
 
@@ -46,13 +46,13 @@ public class HomeViewController implements ViewController
     viewHandler.openView("archive");
   }
 
-  @FXML private void onAddRecord()
+  @FXML private void onTrades()
   {
-    viewHandler.openView("addRecord");
+    viewHandler.openView("trades");
   }
 
-  public Region getRoot()
+  public Scene getScene()
   {
-    return root;
+    return scene;
   }
 }

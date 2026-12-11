@@ -1,9 +1,12 @@
+package model;
+
 import java.time.LocalDate;
 
 public class Date
 {
   private int day, month, year;
 
+  // Rejects impossible dates
   public Date(int day, int month, int year)
   {
     if (year < 1 || year > 9999)
@@ -18,24 +21,7 @@ public class Date
     this.year = year;
   }
 
-  public static Date parse(String text)
-  {
-    if (text == null)
-      throw new IllegalArgumentException("Date is missing");
-    String[] parts = text.trim().split("\\.");
-    if (parts.length != 3)
-      throw new IllegalArgumentException("Date must be of format DD.MM.YYYY");
-    try
-    {
-      return new Date(Integer.parseInt(parts[0].trim()),
-          Integer.parseInt(parts[1].trim()), Integer.parseInt(parts[2].trim()));
-    }
-    catch (NumberFormatException e)
-    {
-      throw new IllegalArgumentException("Date must only contain numbers.");
-    }
-  }
-
+  // Goes back a number of years. 29 February becomes 28 February if the earlier year is not a leap year.
   public Date minusYears(int years)
   {
     int newYear = year - years;
@@ -74,11 +60,6 @@ public class Date
     return other.isBefore(this);
   }
 
-  public int daysUntil(Date date)
-  {
-    return date.totalDays() - this.totalDays();
-  }
-
   public Date copy()
   {
     return new Date(this.day, this.month, this.year);
@@ -106,6 +87,7 @@ public class Date
     return day + "." + month + "." + year;
   }
 
+  // Leap years are divisible by 4, except century years, which must also be divisible by 400.
   public static boolean isLeapYear(int year)
   {
     if (year %4 != 0)
@@ -133,17 +115,4 @@ public class Date
     }
   }
 
-  public int totalDays()
-  {
-    int total = this.day;
-    for (int y = 1; y < this.year; y++) {
-      if(isLeapYear(y))
-        total += 366;
-      else total += 365;
-    }
-    for (int m = 1; m < this.month; m++) {
-      total += daysInMonth(m, this.year);
-    }
-    return total;
-  }
 }
