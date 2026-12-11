@@ -3,39 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My trades</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>My Trades | Vinyl Vault</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body>
 
-     <header>
-        <div class="logo">
-            Vinyl Vault
-        </div>
+<body>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/Logo.png" alt="">
+            <span>Vinyl Vault</span>
+        </a>
 
         <nav>
-            <a href = "index.html">Home</a>
-            <a href = "collection.html">Collection</a>
-            <a href = "about.html">About</a>
-            <a href = "contact.html">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
         </nav>
-   
+    </header>
 
-<main>
-    <!--Collection controls--> 
-    <section class ="collection-controls">
-        <label class="archive-checkbox">
-            Include archive
+    <main>
+        <section>
+            <div class="collection-tabs">
+                <a href="my-collection.html">My collection</a>
+                <a href="trades.html">My trades</a>
+                <a href="wishlist.html">My wishlist</a>
+                <a href="archive.html">My archive</a>
+            </div>
+        </section>
 
-            <input type = "checkbox" id="include-archive">
-        </label>
+        <section>
+            <h1>My borrowed records</h1>
 
-        <div class = "collection-tabs">
-            <a href ="collection.html">My collection</a>
-            <a href = "trades.html">My trades</a>
-            <a href = "wishlist.html">My wishlist</a>
-            <a href = "archive.html">My archive</a>
-         </div>
-    </section>
+            <a href="trade-history.html?type=borrowed">See history</a>
+
+            <div id="borrowed-records"></div>
+        </section>
+
+        <section>
+            <h1>My lent-out records</h1>
+
+            <a href="trade-history.html?type=lent">See history</a>
+
+            <div id="lent-records"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="copyright">
+            © 2026 Vinyl Vault
+        </p>
+    </footer>
+
+    <script src="data.js"></script>
+     <script src="trades.js"></script>
+
 </body>
 </html>

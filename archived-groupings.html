@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archived Groupings | Vinyl Vault</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Main navigation -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/Logo.png" alt="Vinyl Vault logo">
+            <span>Vinyl Vault</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Navigation between collection sections -->
+        <section>
+            <div class="collection-tabs">
+                <a href="my-collection.html">My collection</a>
+                <a href="trades.html">My trades</a>
+                <a href="wishlist.html">My wishlist</a>
+                <a href="archive.html">My archive</a>
+            </div>
+        </section>
+
+        <section>
+
+            <!-- Return to the archive overview -->
+            <a href="archive.html" class="back-button">← Back</a>
+
+            <h1>My archived groupings</h1>
+
+            <!-- Search archived groupings -->
+            <input
+                type="text"
+                id="search-archived-groupings"
+                placeholder="Search archived groupings..."
+            >
+
+            <!-- Archived grouping cards are added here -->
+            <div id="archived-grouping-list"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Vinyl Vault</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="archived-groupings.js"></script>
+
+</body>
+</html>

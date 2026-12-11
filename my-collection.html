@@ -3,23 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My collection</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>My Collection | Vinyl Vault</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    
-     <header>
-        <div class="logo">
-            Vinyl Vault
-        </div>
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/Logo.png" alt="">
+            <span>Vinyl Vault</span>
+        </a>
 
         <nav>
-            <a href = "index.html">Home</a>
-            <a href = "collection.html">Collection</a>
-            <a href = "about.html">About</a>
-            <a href = "contact.html">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
         </nav>
     </header>
+
+    <main>
+        <section>
+            <div class="collection-tabs">
+                <a href="collection.html">Back to overview</a>
+                <a href="trades.html">My trades</a>
+                <a href="wishlist.html">My wishlist</a>
+                <a href="archive.html">My archive</a>
+            </div>
+        </section>
+
+        <section>
+
+            <h1>My collection</h1>
+
+            <div class="collection-controls">
+
+                <input
+                    type="text"
+                    id="search-records"
+                    placeholder="Search by title or artist..."
+                >
+
+                <select id="sort-records">
+                    <option value="default">Default order</option>
+                    <option value="title">Title (A-Z)</option>
+                    <option value="year-asc">Year (oldest first)</option>
+                    <option value="year-desc">Year (newest first)</option>
+                </select>
+
+                <label>
+                    <input type="checkbox" id="include-archive">
+                    Include archived records
+                </label>
+
+            </div>
+
+            <div id="record-list"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="copyright">
+            © 2026 Vinyl Vault
+        </p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>

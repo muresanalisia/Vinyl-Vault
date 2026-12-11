@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grouping Details</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/Logo.png" alt="Vinyl Vault">
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collection.html">My Collection</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="archive.html">Archive</a>
+        </nav>
+    </header>
+
+    <main>
+        <a href="javascript:history.back()">Back</a>
+
+        <h1 id="grouping-title">Grouping</h1>
+        <p id="grouping-count"></p>
+
+        <div id="grouping-records" class="record-grid"></div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="grouping-details.js"></script>
+</body>
+</html>

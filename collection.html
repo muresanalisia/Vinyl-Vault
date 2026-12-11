@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Collection</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>Collection | Vinyl Vault</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
     <header>
@@ -14,29 +15,52 @@
             <span>Vinyl Vault</span>
         </a>
 
-
         <nav>
-            <a href = "index.html">Home</a>
-            <a href = "collection.html">Collection</a>
-            <a href = "about.html">About</a>
-            <a href = "contact.html">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
         </nav>
     </header>
 
     <main>
-        <section>
-            <label>
-                <input type = "checkbox" id="include-archive">
-            </label>
 
-            <div class = "collection-tabs">
-                <a href ="collection.html">My collection</a>
-                <a href = "trades.html">My trades</a>
-                <a href = "wishlist.html">My wishlist</a>
-                <a href = "archive.html">My archive</a>
-         </div>
-       </section>
+        <section>
+            <div class="collection-tabs">
+                <a href="collection.html">My collection</a>
+                <a href="trades.html">My trades</a>
+                <a href="wishlist.html">My wishlist</a>
+                <a href="archive.html">My archive</a>
+            </div>
+        </section>
+
+        <section>
+            <h1>My collection</h1>
+            <a href="my-collection.html">See all</a>
+            <div id="record-preview"></div>
+        </section>
+
+        <section>
+            <h1>My groupings</h1>
+            <a href="groupings.html">See all</a>
+            <div id="grouping-preview"></div>
+        </section>
+
+        <section>
+            <h1>My statistics</h1>
+            <div id="statistics-preview"></div>
+        </section>
+
     </main>
+
+    <footer>
+        <p class="copyright">
+            © 2026 Vinyl Vault
+        </p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="collection.js"></script>
 
 </body>
 </html>

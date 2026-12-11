@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Archive | Vinyl Vault</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Main navigation -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/Logo.png" alt="">
+            <span>Vinyl Vault</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Navigation between collection sections -->
+        <section>
+            <div class="collection-tabs">
+                <a href="my-collection.html">My collection</a>
+                <a href="trades.html">My trades</a>
+                <a href="wishlist.html">My wishlist</a>
+                <a href="archive.html">My archive</a>
+            </div>
+        </section>
+
+        <section>
+
+            <!-- Return to the archive overview -->
+            <a href="archive.html" class="back-button">← Back</a>
+
+            <h1>My archive</h1>
+
+            <!-- Search and sorting controls -->
+            <div class="collection-controls">
+
+                <input
+                    type="text"
+                    id="search-archive"
+                    placeholder="Search by title or artist..."
+                >
+
+                <select id="sort-archive">
+                    <option value="default">Default order</option>
+                    <option value="title">Title (A-Z)</option>
+                    <option value="year-asc">Year (oldest first)</option>
+                    <option value="year-desc">Year (newest first)</option>
+                </select>
+
+            </div>
+
+            <!-- Archived records are added here -->
+            <div id="archive-record-list"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p class="copyright">
+            © 2026 Vinyl Vault
+        </p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="my-archive.js"></script>
+
+</body>
+</html>

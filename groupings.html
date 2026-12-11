@@ -3,23 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My groupings</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>Groupings | Vinyl Vault</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    
-     <header>
-        <div class="logo">
-            Vinyl Vault
-        </div>
+
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/Logo.png" alt="">
+            <span>Vinyl Vault</span>
+        </a>
 
         <nav>
-            <a href = "index.html">Home</a>
-            <a href = "collection.html">Collection</a>
-            <a href = "about.html">About</a>
-            <a href = "contact.html">Contact</a>
+            <a href="index.html">Home</a>
+            <a href="collection.html">Collection</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
         </nav>
     </header>
+
+    <main>
+
+        <a href="collection.html" class="back-button">← Back</a>
+
+        <section class="page-heading">
+            <h1>My <span>Groupings</span></h1>
+        </section>
+
+        <section>
+
+            <input
+                type="text"
+                id="search-groupings"
+                placeholder="Search groupings..."
+            >
+
+            <div id="grouping-list"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Vinyl Vault</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="groupings.js"></script>
 
 </body>
 </html>
